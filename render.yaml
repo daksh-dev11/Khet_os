@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: khet-os-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /v1/health
+    plan: free
+    envVars:
+      - key: ALLOWED_ORIGIN
+        sync: false
+      - key: LLM_BASE_URL
+        sync: false
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        sync: false

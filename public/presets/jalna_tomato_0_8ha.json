@@ -1,0 +1,33 @@
+{
+  "preset_id": "jalna_tomato_0_8ha",
+  "label_en": "Jalna · 0.8 ha Tomato · Diesel Pump",
+  "label_hi": "जालना · 0.8 हेक्टेयर टमाटर · डीज़ल पंप",
+  "locale": "en",
+  "plot": {
+    "pin": {"lat": 19.840362, "lng": 75.880478, "accuracy_m": 15},
+    "polygon": {"type": "Polygon", "coordinates": [[[75.880000, 19.840000], [75.880955, 19.840000], [75.880955, 19.840723], [75.880000, 19.840723], [75.880000, 19.840000]]]},
+    "state_code": "MH", "district_code": "MH_JALNA", "bigha_state_code": "MH", "ha_per_bigha_override": null
+  },
+  "crop": {"crop_id": "tomato", "sowing_date_offset_days": -10},
+  "soil": {"mode": "shc_card", "sample_status": "collected", "n_kg_ha": 230, "p_kg_ha": 12, "k_kg_ha": 150, "ph": 8.7, "ec_ds_m": 1.4, "oc_pct": 0.42},
+  "resources": {
+    "budget_inr": 70000, "smartphone_comfort": "high", "network_type": "4g",
+    "has_spare_android": true, "spare_android": {"android_version": 12, "ram_gb": 4},
+    "inventory": {
+      "pump": {"present": true, "pump_type": "diesel", "hp": 5, "starter_type": "none", "age_years": 6},
+      "mainline": {"present": true, "diameter_mm": 50, "length_m": 60, "material": "hdpe"},
+      "filter": {"present": false}, "sump_tank_l": 0, "existing_drip_ha": 0, "existing_sprinkler_ha": 0
+    }
+  },
+  "hydraulics": {
+    "water_source": "open_well", "pump_hp": 5, "pipe_diameter_mm": 50, "pipe_material": "hdpe", "distance_m": 60,
+    "power_source": "diesel", "power_hours_per_day": 8, "power_start_local": "06:00",
+    "container_capacity_l": 40, "bucket_runs_l": [22, 22, 23], "irrigation_method": "drip",
+    "deficit_resolution": "accept_deficit_irrigation", "design_et0_mm_day_seed": 5.2
+  },
+  "subsidy": {
+    "total_landholding_ha": 0.8, "dealer_quote_inr": null, "subsidy_pursued": true,
+    "docs_ready": {"land_record": true, "id_proof": true, "bank_passbook": true, "dealer_quote": true},
+    "bis_marks_verified": true
+  }
+}

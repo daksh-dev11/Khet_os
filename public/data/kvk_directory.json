@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "as_of": "2026-12-02",
+    "source_note": "Seed directory. Coordinates are approximate district headquarters (coord_precision district_hq). phone and host_institution are null until filled from the ICAR KVK portal; soil_testing_lab is a seed assumption. Coverage: MH, HR, PB, RJ, GJ, UP, MP, KA."
+  },
+  "kvk": {
+    "MH": [
+      {"kvk_id": "MH-NSK-01", "name": "KVK Nashik", "host_institution": null, "state_code": "MH", "district_code": "MH_NASHIK", "district": "Nashik", "lat": 19.9975, "lng": 73.7898, "phone": null, "soil_testing_lab": true, "coord_precision": "district_hq"},
+      {"kvk_id": "MH-AHM-01", "name": "KVK Ahmednagar", "host_institution": null, "state_code": "MH", "district_code": "MH_AHMEDNAGAR", "district": "Ahmednagar", "lat": 19.0948, "lng": 74.7480, "phone": null, "soil_testing_lab": true, "coord_precision": "district_hq"},
+      {"kvk_id": "MH-JLN-01", "name": "KVK Jalna", "host_institution": null, "state_code": "MH", "district_code": "MH_JALNA", "district": "Jalna", "lat": 19.8347, "lng": 75.8816, "phone": null, "soil_testing_lab": true, "coord_precision": "district_hq"},
+      {"kvk_id": "MH-AUR-01", "name": "KVK Aurangabad", "host_institution": null, "state_code": "MH", "district_code": "MH_AURANGABAD", "district": "Aurangabad", "lat": 19.8762, "lng": 75.3433, "phone": null, "soil_testing_lab": true, "coord_precision": "district_hq"},
+      {"kvk_id": "MH-DHU-01", "name": "KVK Dhule", "host_institution": null, "state_code": "MH", "district_code": "MH_DHULE", "district": "Dhule", "lat": 20.9042, "lng": 74.7749, "phone": null, "soil_testing_lab": true, "coord_precision": "district_hq"}
+    ],
+    "HR": [
+      {"kvk_id": "HR-KNL-01", "name": "KVK Karnal", "host_institution": null, "state_code": "HR", "district_code": "HR_KARNAL", "district": "Karnal", "lat": 29.6857, "lng": 76.9905, "phone": null, "soil_testing_lab": true, "coord_precision": "district_hq"},
+      {"kvk_id": "HR-KKR-01", "name": "KVK Kurukshetra", "host_institution": null, "state_code": "HR", "district_code": "HR_KURUKSHETRA", "district": "Kurukshetra", "lat": 29.9695, "lng": 76.8783, "phone": null, "soil_testing_lab": true, "coord_precision": "district_hq"},
+      {"kvk_id": "HR-PNP-01", "name": "KVK Panipat", "host_institution": null, "state_code": "HR", "district_code": "HR_PANIPAT", "district": "Panipat", "lat": 29.3909, "lng": 76.9635, "phone": null, "soil_testing_lab": true, "coord_precision": "district_hq"},
+      {"kvk_id": "HR-KTL-01", "name": "KVK Kaithal", "host_institution": null, "state_code": "HR", "district_code": "HR_KAITHAL", "district": "Kaithal", "lat": 29.8010, "lng": 76.3994, "phone": null, "soil_testing_lab": true, "coord_precision": "district_hq"},
+      {"kvk_id": "HR-YMN-01", "name": "KVK Yamunanagar", "host_institution": null, "state_code": "HR", "district_code": "HR_YAMUNANAGAR", "district": "Yamunanagar", "lat": 30.1290, "lng": 77.2674, "phone": null, "soil_testing_lab": true, "coord_precision": "district_hq"}
+    ],
+    "PB": [
+      {"kvk_id": "PB-LDH-01", "name": "KVK Ludhiana", "host_institution": null, "state_code": "PB", "district_code": "PB_LUDHIANA", "district": "Ludhiana", "lat": 30.9010, "lng": 75.8573, "phone": null, "soil_testing_lab": true, "coord_precision": "district_hq"},
+      {"kvk_id": "PB-PTL-01", "name": "KVK Patiala", "host_institution": null, "state_code": "PB", "district_code": "PB_PATIALA", "district": "Patiala", "lat": 30.3398, "lng": 76.3869, "phone": null, "soil_testing_lab": true, "coord_precision": "district_hq"},
+      {"kvk_id": "PB-ASR-01", "name": "KVK Amritsar", "host_institution": null, "state_code": "PB", "district_code": "PB_AMRITSAR", "district": "Amritsar", "lat": 31.6340, "lng": 74.8723, "phone": null, "soil_testing_lab": true, "coord_precision": "district_hq"}
+    ],
+    "RJ": [
+      {"kvk_id": "RJ-JPR-01", "name": "KVK Jaipur", "host_institution": null, "state_code": "RJ", "district_code": "RJ_JAIPUR", "district": "Jaipur", "lat": 26.9124, "lng": 75.7873, "phone": null, "soil_testing_lab": true, "coord_precision": "district_hq"},
+      {"kvk_id": "RJ-JDH-01", "name": "KVK Jodhpur", "host_institution": null, "state_code": "RJ", "district_code": "RJ_JODHPUR", "district": "Jodhpur", "lat": 26.2389, "lng": 73.0243, "phone": null, "soil_testing_lab": true, "coord_precision": "district_hq"},
+      {"kvk_id": "RJ-KOT-01", "name": "KVK Kota", "host_institution": null, "state_code": "RJ", "district_code": "RJ_KOTA", "district": "Kota", "lat": 25.2138, "lng": 75.8648, "phone": null, "soil_testing_lab": true, "coord_precision": "district_hq"}
+    ],
+    "GJ": [
+      {"kvk_id": "GJ-RJK-01", "name": "KVK Rajkot", "host_institution": null, "state_code": "GJ", "district_code": "GJ_RAJKOT", "district": "Rajkot", "lat": 22.3039, "lng": 70.8022, "phone": null, "soil_testing_lab": true, "coord_precision": "district_hq"},
+      {"kvk_id": "GJ-JND-01", "name": "KVK Junagadh", "host_institution": null, "state_code": "GJ", "district_code": "GJ_JUNAGADH", "district": "Junagadh", "lat": 21.5222, "lng": 70.4579, "phone": null, "soil_testing_lab": true, "coord_precision": "district_hq"},
+      {"kvk_id": "GJ-AND-01", "name": "KVK Anand", "host_institution": null, "state_code": "GJ", "district_code": "GJ_ANAND", "district": "Anand", "lat": 22.5645, "lng": 72.9289, "phone": null, "soil_testing_lab": true, "coord_precision": "district_hq"}
+    ],
+    "UP": [
+      {"kvk_id": "UP-LKO-01", "name": "KVK Lucknow", "host_institution": null, "state_code": "UP", "district_code": "UP_LUCKNOW", "district": "Lucknow", "lat": 26.8467, "lng": 80.9462, "phone": null, "soil_testing_lab": true, "coord_precision": "district_hq"},
+      {"kvk_id": "UP-MRT-01", "name": "KVK Meerut", "host_institution": null, "state_code": "UP", "district_code": "UP_MEERUT", "district": "Meerut", "lat": 28.9845, "lng": 77.7064, "phone": null, "soil_testing_lab": true, "coord_precision": "district_hq"},
+      {"kvk_id": "UP-VNS-01", "name": "KVK Varanasi", "host_institution": null, "state_code": "UP", "district_code": "UP_VARANASI", "district": "Varanasi", "lat": 25.3176, "lng": 82.9739, "phone": null, "soil_testing_lab": true, "coord_precision": "district_hq"}
+    ],
+    "MP": [
+      {"kvk_id": "MP-BPL-01", "name": "KVK Bhopal", "host_institution": null, "state_code": "MP", "district_code": "MP_BHOPAL", "district": "Bhopal", "lat": 23.2599, "lng": 77.4126, "phone": null, "soil_testing_lab": true, "coord_precision": "district_hq"},
+      {"kvk_id": "MP-IDR-01", "name": "KVK Indore", "host_institution": null, "state_code": "MP", "district_code": "MP_INDORE", "district": "Indore", "lat": 22.7196, "lng": 75.8577, "phone": null, "soil_testing_lab": true, "coord_precision": "district_hq"},
+      {"kvk_id": "MP-JBP-01", "name": "KVK Jabalpur", "host_institution": null, "state_code": "MP", "district_code": "MP_JABALPUR", "district": "Jabalpur", "lat": 23.1815, "lng": 79.9864, "phone": null, "soil_testing_lab": true, "coord_precision": "district_hq"}
+    ],
+    "KA": [
+      {"kvk_id": "KA-DWD-01", "name": "KVK Dharwad", "host_institution": null, "state_code": "KA", "district_code": "KA_DHARWAD", "district": "Dharwad", "lat": 15.4589, "lng": 75.0078, "phone": null, "soil_testing_lab": true, "coord_precision": "district_hq"},
+      {"kvk_id": "KA-BLR-01", "name": "KVK Bengaluru", "host_institution": null, "state_code": "KA", "district_code": "KA_BENGALURU", "district": "Bengaluru", "lat": 12.9716, "lng": 77.5946, "phone": null, "soil_testing_lab": true, "coord_precision": "district_hq"},
+      {"kvk_id": "KA-MYS-01", "name": "KVK Mysuru", "host_institution": null, "state_code": "KA", "district_code": "KA_MYSURU", "district": "Mysuru", "lat": 12.2958, "lng": 76.6394, "phone": null, "soil_testing_lab": true, "coord_precision": "district_hq"}
+    ]
+  },
+  "neighbours": {
+    "MH": ["GJ", "MP", "KA"],
+    "HR": ["PB", "RJ", "UP"],
+    "PB": ["HR", "RJ"],
+    "RJ": ["HR", "PB", "UP", "MP", "GJ"],
+    "GJ": ["RJ", "MP", "MH"],
+    "UP": ["HR", "RJ", "MP"],
+    "MP": ["RJ", "UP", "GJ", "MH"],
+    "KA": ["MH"]
+  },
+  "state_centroids": [
+    {"state_code": "MH", "name_en": "Maharashtra", "name_hi": "महाराष्ट्र", "lat": 19.75, "lng": 75.71},
+    {"state_code": "HR", "name_en": "Haryana", "name_hi": "हरियाणा", "lat": 29.06, "lng": 76.09},
+    {"state_code": "PB", "name_en": "Punjab", "name_hi": "पंजाब", "lat": 31.15, "lng": 75.34},
+    {"state_code": "RJ", "name_en": "Rajasthan", "name_hi": "राजस्थान", "lat": 27.02, "lng": 74.22},
+    {"state_code": "GJ", "name_en": "Gujarat", "name_hi": "गुजरात", "lat": 22.26, "lng": 71.19},
+    {"state_code": "UP", "name_en": "Uttar Pradesh", "name_hi": "उत्तर प्रदेश", "lat": 26.85, "lng": 80.91},
+    {"state_code": "MP", "name_en": "Madhya Pradesh", "name_hi": "मध्य प्रदेश", "lat": 23.47, "lng": 77.95},
+    {"state_code": "KA", "name_en": "Karnataka", "name_hi": "कर्नाटक", "lat": 15.32, "lng": 75.71}
+  ],
+  "bigha_conversion": {
+    "HR": {"ha_per_bigha": 0.1012, "basis": "state_standard"},
+    "PB": {"ha_per_bigha": 0.1012, "basis": "state_standard"},
+    "RJ": {"ha_per_bigha": 0.2529, "basis": "state_standard"},
+    "GJ": {"ha_per_bigha": 0.1618, "basis": "state_standard"},
+    "DEFAULT": {"ha_per_bigha": 0.2529, "basis": "fallback_standard"}
+  }
+}

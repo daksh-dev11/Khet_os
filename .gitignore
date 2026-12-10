@@ -1,0 +1,13 @@
+node_modules
+.next
+__pycache__
+.pytest_cache
+.venv
+.env
+.env.local
+frontend/public/data
+frontend/public/presets
+frontend/public/sw.js
+frontend/public/sw.js.map
+frontend/public/swe-worker-*.js
+frontend/public/workbox-*.js
