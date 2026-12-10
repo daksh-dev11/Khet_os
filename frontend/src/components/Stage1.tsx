@@ -14,6 +14,7 @@ import { fmtHa, fmtInr, fmtM } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import { useKhet } from "@/lib/session";
 import { analyzePlot } from "@/lib/api";
+import { previewAreaHa } from "@/lib/preview/turf";
 
 export function Stage1() {
  const {snapshot,callStage,online}=useKhet();
@@ -25,7 +26,7 @@ export function Stage1() {
  const [district,setDistrict]=useState(existing?.district_code??"");
  const [bigha,setBigha]=useState<number|null>(null);
  const [preview,setPreview]=useState<number|null>(null);
- useEffect(()=>{if(ring.length>=3){void import("@turf/area").then(({default:area})=>setPreview(area({type:"Polygon",coordinates:[[...ring.map(p=>[p[1],p[0]]),[ring[0][1],ring[0][0]]]]})/10000)).catch(()=>setPreview(null));}},[ring]);
+ useEffect(()=>{setPreview(previewAreaHa(ring));},[ring]);
  async function calculate(){if(!pin||ring.length<3)return;const closed=[...ring.map(p=>[p[1],p[0]]),[ring[0][1],ring[0][0]]];await callStage<{plot:unknown;crop:unknown;weather:unknown}>(()=>analyzePlot({locale:"en",preset_id:snapshot.preset_id??undefined,pin,polygon:{type:"Polygon",coordinates:[closed]},state_code:stateCode||null,bigha_state_code:stateCode||null,district_code:district||null,ha_per_bigha_override:bigha,crop_id:crop,sowing_date:date}));}
  const plot=snapshot.plot;
  return <StageShell stage={1} title={t("stage.1.title")} snapshot={snapshot} back="/">

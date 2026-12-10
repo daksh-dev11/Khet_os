@@ -7,7 +7,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint": "node scripts/check-ui.mjs && tsc --noEmit",
+    "test": "vitest run",
+    "check:budget": "node scripts/check-budget.mjs"
   },
   "dependencies": {
     "next": "15.1.6",
@@ -20,6 +23,7 @@
   },
   "devDependencies": {
     "typescript": "5.7.2",
+    "vitest": "2.1.8",
     "tailwindcss": "3.4.17",
     "postcss": "8.4.49",
     "autoprefixer": "10.4.20",

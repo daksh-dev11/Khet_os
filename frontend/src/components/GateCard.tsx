@@ -9,8 +9,9 @@ import type { Snapshot } from "@/lib/session";
 import { StatusBadge } from "./StatusBadge";
 import { GateCheckRow } from "./GateCheckRow";
 import { Notice } from "./Notice";
+import { PillGroup } from "./PillGroup";
 
-export function GateCard({gateId,snapshot,onSubmitted,extraEvidence,electrician=false}:{gateId:"G1"|"G2"|"G3"|"G4"|"G5"|"G6";snapshot:Snapshot;onSubmitted?:()=>void;extraEvidence?:Record<string,unknown>;electrician?:boolean}) {
+export function GateCard({gateId,snapshot,onSubmitted,extraEvidence,electrician=false,dryRunPassed=true,presetActive=false}:{gateId:"G1"|"G2"|"G3"|"G4"|"G5"|"G6";snapshot:Snapshot;onSubmitted?:()=>void;extraEvidence?:Record<string,unknown>;electrician?:boolean;dryRunPassed?:boolean;presetActive?:boolean}) {
   const n=Number(gateId.slice(1)); const gate=snapshot.gates[gateId];
   const status=gate?.status??"locked";
   const [checks,setChecks]=useState<Record<string,boolean>>(gate?.checks??{});
@@ -38,6 +39,7 @@ export function GateCard({gateId,snapshot,onSubmitted,extraEvidence,electrician=
       ))}
     </ul>
     {electrician&&<span className="inline-flex items-center gap-2 min-h-[32px] px-3 border-2 rounded text-sm font-bold bg-paper text-ink border-slate-900">{t("common.electrician")}</span>}
+    {electrician&&<PillGroup name="gate-verification-mode" value={mode??"electrician_signed"} onChange={(value)=>setMode(value as VerificationMode)} options={[{value:"electrician_signed",label:"gate.mode.electrician_signed"},...(presetActive?[{value:"preset_attested",label:"gate.mode.preset_attested"}]:[])]}/>}
     {gate?.verification_mode&&<p className="text-sm text-muted">{t(`gate.mode.${gate.verification_mode}`)}</p>}
     {gate?.verification_mode==="remote_attested"&&<Notice tone="warn">{t("common.confidence_reduced")}</Notice>}
     {status==="locked"&&<p className={fieldHint}>{t("gate.locked_hint")}</p>}
@@ -45,7 +47,7 @@ export function GateCard({gateId,snapshot,onSubmitted,extraEvidence,electrician=
     {status!=="locked"&&status!=="passed"&&(
       <>
         {keys.length>0&&!all&&<p className={fieldHint}>{t("code.GATE_CHECKS_INCOMPLETE")}</p>}
-        <button className={btn.primary} disabled={!all} onClick={()=>submit(status==="invalidated")}>{status==="invalidated"?t("gate.still_correct"):t("gate.confirm")}</button>
+        <button className={btn.primary} disabled={!all||(gateId==="G6"&&!dryRunPassed)} onClick={()=>submit(status==="invalidated")}>{status==="invalidated"?t("gate.still_correct"):t("gate.confirm")}</button>
       </>
     )}
   </section>;

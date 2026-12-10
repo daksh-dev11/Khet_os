@@ -24,7 +24,7 @@ export function LeafletMap({mode,polygon,pin,zones,points,onChange}:LeafletMapPr
     if(polygon) L.polygon(polygon.coordinates[0].map(p=>[p[1],p[0]] as [number,number]),{stroke:true,color:"#155E3A",weight:3,fillColor:"#155E3A",fillOpacity:0.15}).addTo(map);
     if(zones) zones.forEach((zone,index)=>{const color=["#155E3A","#B45309","#0F172A","#0E7490","#7C2D12","#4D7C0F"][index%6];const coords=zone.polygon.coordinates[0].map(p=>[p[1],p[0]] as [number,number]);const poly=L.polygon(coords,{stroke:true,color,weight:3,fillColor:color,fillOpacity:0.25}).addTo(map);const center=poly.getBounds().getCenter();L.marker(center,{icon:L.divIcon({className:"",html:`<span class="bg-paper border border-slate-900 px-1 font-bold">Z${index+1}</span>`})}).addTo(map);});
     if(points) points.forEach(point=>L.marker([point.geometry.coordinates[1],point.geometry.coordinates[0]],{icon:L.divIcon({className:"",html:`<span class="flex h-8 w-8 items-center justify-center border-2 border-slate-900 bg-paper text-sm font-bold">${point.properties.sequence}</span>`})}).addTo(map));
-    if(currentPin) L.marker([currentPin.lat,currentPin.lng],{icon:L.divIcon({className:"",html:'<span class="block h-4 w-4 rounded-full bg-warn"></span>'})}).addTo(map);
+    if(currentPin) L.marker([currentPin.lat,currentPin.lng],{icon:L.divIcon({className:"",html:'<span class="block h-4 w-4 bg-warn"></span>'})}).addTo(map);
     return ()=>{map.remove();mapRef.current=null;};
   },[polygon,mode,pin,zones,points]);
   function undo(){const next=ring.slice(0,-1);setRing(next);if(currentPin)onChange?.(next,{...currentPin,accuracy_m:null});}
