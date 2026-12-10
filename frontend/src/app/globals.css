@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@page { size: A5 portrait; margin: 8mm; }
+@media print {
+  html, body { background: #fff !important; }
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute; left: 0; top: 0; width: 100%; }
+  header, nav, footer, .no-print { display: none !important; }
+  .print-card { break-inside: avoid; page-break-after: always; border: 2px solid #000 !important; color: #000 !important; background: #fff !important; }
+  .print-card:last-child { page-break-after: auto; }
+  .print-card * { color: #000 !important; background: transparent !important; }
+  .print-card table { border-collapse: collapse; }
+  .print-card th, .print-card td { border: 1px solid #000; }
+  body[data-print="mandi"] .card-electrician { display: none !important; }
+  body[data-print="electrician"] .card-mandi { display: none !important; }
+}
