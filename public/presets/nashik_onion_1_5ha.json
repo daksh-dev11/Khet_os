@@ -1,0 +1,120 @@
+{
+  "preset_id": "nashik_onion_1_5ha",
+  "label_en": "Nashik · 1.5 ha Onion · Small Farmer",
+  "label_hi": "नाशिक · 1.5 हेक्टेयर प्याज · छोटा किसान",
+  "locale": "en",
+  "plot": {
+    "pin": {
+      "lat": 20.011452,
+      "lng": 73.790717,
+      "accuracy_m": 12
+    },
+    "polygon": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            73.79,
+            20.011
+          ],
+          [
+            73.791433,
+            20.011
+          ],
+          [
+            73.791433,
+            20.011903
+          ],
+          [
+            73.79,
+            20.011903
+          ],
+          [
+            73.79,
+            20.011
+          ]
+        ]
+      ]
+    },
+    "state_code": "MH",
+    "district_code": "MH_NASHIK",
+    "bigha_state_code": "MH",
+    "ha_per_bigha_override": null
+  },
+  "crop": {
+    "crop_id": "onion",
+    "sowing_date_offset_days": -20
+  },
+  "soil": {
+    "mode": "shc_card",
+    "sample_status": "collected",
+    "n_kg_ha": 245,
+    "p_kg_ha": 18,
+    "k_kg_ha": 310,
+    "ph": 7.6,
+    "ec_ds_m": 0.45,
+    "oc_pct": 0.58,
+    "shc_issue_date_offset_days": -400
+  },
+  "resources": {
+    "budget_inr": 100000,
+    "smartphone_comfort": "medium",
+    "network_type": "3g",
+    "has_spare_android": true,
+    "spare_android": {
+      "android_version": 11,
+      "ram_gb": 3
+    },
+    "inventory": {
+      "pump": {
+        "present": true,
+        "pump_type": "electric_3phase",
+        "hp": 5,
+        "starter_type": "dol",
+        "age_years": 4
+      },
+      "mainline": {
+        "present": true,
+        "diameter_mm": 63,
+        "length_m": 120,
+        "material": "pvc"
+      },
+      "filter": {
+        "present": false
+      },
+      "sump_tank_l": 0,
+      "existing_drip_ha": 0,
+      "existing_sprinkler_ha": 0
+    }
+  },
+  "hydraulics": {
+    "water_source": "open_well",
+    "pump_hp": 5,
+    "pipe_diameter_mm": 63,
+    "pipe_material": "pvc",
+    "distance_m": 120,
+    "power_source": "three_phase",
+    "power_hours_per_day": 10,
+    "container_capacity_l": 60,
+    "bucket_runs_l": [
+      48,
+      49,
+      48
+    ],
+    "irrigation_method": "drip",
+    "design_et0_mm_day_seed": 5.4,
+    "power_start_local": "06:00"
+  },
+  "subsidy": {
+    "total_landholding_ha": 1.5,
+    "dealer_quote_inr": 112500,
+    "subsidy_pursued": true,
+    "docs_ready": {
+      "land_record": true,
+      "id_proof": true,
+      "bank_passbook": true,
+      "dealer_quote": true
+    },
+    "bis_marks_verified": true
+  }
+}

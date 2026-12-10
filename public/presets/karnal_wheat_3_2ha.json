@@ -1,0 +1,109 @@
+{
+  "preset_id": "karnal_wheat_3_2ha",
+  "label_en": "Karnal · 3.2 ha Wheat · Semi-Medium Farmer",
+  "label_hi": "करनाल · 3.2 हेक्टेयर गेहूँ · अर्ध-मध्यम किसान",
+  "locale": "hi",
+  "plot": {
+    "pin": {
+      "lat": 29.700722,
+      "lng": 76.981035,
+      "accuracy_m": 18
+    },
+    "polygon": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            76.98,
+            29.7
+          ],
+          [
+            76.982069,
+            29.7
+          ],
+          [
+            76.982069,
+            29.701443
+          ],
+          [
+            76.98,
+            29.701443
+          ],
+          [
+            76.98,
+            29.7
+          ]
+        ]
+      ]
+    },
+    "state_code": "HR",
+    "district_code": "HR_KARNAL",
+    "bigha_state_code": "HR",
+    "ha_per_bigha_override": null
+  },
+  "crop": {
+    "crop_id": "wheat",
+    "sowing_date_offset_days": -17
+  },
+  "soil": {
+    "mode": "district_baseline",
+    "sample_status": "not_collected"
+  },
+  "resources": {
+    "budget_inr": 120000,
+    "smartphone_comfort": "low",
+    "network_type": "3g",
+    "has_spare_android": false,
+    "inventory": {
+      "pump": {
+        "present": true,
+        "pump_type": "electric_3phase",
+        "hp": 10,
+        "starter_type": "star_delta",
+        "age_years": 7
+      },
+      "mainline": {
+        "present": true,
+        "diameter_mm": 90,
+        "length_m": 200,
+        "material": "pvc"
+      },
+      "filter": {
+        "present": false
+      },
+      "sump_tank_l": 0,
+      "existing_drip_ha": 0,
+      "existing_sprinkler_ha": 0
+    }
+  },
+  "hydraulics": {
+    "water_source": "borewell",
+    "pump_hp": 10,
+    "pipe_diameter_mm": 90,
+    "pipe_material": "pvc",
+    "distance_m": 200,
+    "power_source": "three_phase",
+    "power_hours_per_day": 8,
+    "container_capacity_l": 200,
+    "bucket_runs_l": [
+      149,
+      150,
+      151
+    ],
+    "irrigation_method": "sprinkler",
+    "design_et0_mm_day_seed": 4.8,
+    "power_start_local": "06:00"
+  },
+  "subsidy": {
+    "total_landholding_ha": 3.2,
+    "dealer_quote_inr": 84800,
+    "subsidy_pursued": true,
+    "docs_ready": {
+      "land_record": true,
+      "id_proof": true,
+      "bank_passbook": true,
+      "dealer_quote": true
+    },
+    "bis_marks_verified": true
+  }
+}

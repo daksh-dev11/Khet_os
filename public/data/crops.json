@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "as_of": "2026-12-02",
+    "source_note": "Seed values for demonstration. Kc and stage lengths follow FAO-56 style tables; ET0 climatology and soil baselines are illustrative district and state means. Confirm with the state agriculture department."
+  },
+  "crop_catalog": [
+    {"crop_id": "onion", "name_en": "Onion", "name_hi": "प्याज", "stage_days": [15, 25, 70, 40], "kc_ini": 0.50, "kc_mid": 1.05, "kc_end": 0.75, "recommended_method": "drip", "ec_threshold_ds_m": 1.2, "row_spacing_m": 0.8, "sprinkler_grid_m": 12},
+    {"crop_id": "wheat", "name_en": "Wheat", "name_hi": "गेहूँ", "stage_days": [20, 25, 60, 30], "kc_ini": 0.30, "kc_mid": 1.15, "kc_end": 0.30, "recommended_method": "sprinkler", "ec_threshold_ds_m": 2.0, "row_spacing_m": 0.6, "sprinkler_grid_m": 12},
+    {"crop_id": "tomato", "name_en": "Tomato", "name_hi": "टमाटर", "stage_days": [30, 40, 40, 25], "kc_ini": 0.60, "kc_mid": 1.15, "kc_end": 0.80, "recommended_method": "drip", "ec_threshold_ds_m": 2.0, "row_spacing_m": 1.2, "sprinkler_grid_m": 12},
+    {"crop_id": "chilli", "name_en": "Chilli", "name_hi": "मिर्च", "stage_days": [30, 40, 110, 30], "kc_ini": 0.60, "kc_mid": 1.05, "kc_end": 0.90, "recommended_method": "drip", "ec_threshold_ds_m": 2.0, "row_spacing_m": 1.0, "sprinkler_grid_m": 12},
+    {"crop_id": "maize", "name_en": "Maize", "name_hi": "मक्का", "stage_days": [20, 35, 40, 30], "kc_ini": 0.30, "kc_mid": 1.20, "kc_end": 0.60, "recommended_method": "sprinkler", "ec_threshold_ds_m": 2.0, "row_spacing_m": 0.75, "sprinkler_grid_m": 12}
+  ],
+  "et0_climatology": {
+    "districts": {
+      "MH_NASHIK": {"monthly_et0_mm_day": [4.2, 5.0, 5.4, 6.6, 7.0, 5.4, 3.8, 3.6, 4.2, 4.6, 4.0, 3.7]},
+      "HR_KARNAL": {"monthly_et0_mm_day": [1.9, 2.8, 4.1, 6.1, 7.6, 7.8, 6.6, 5.6, 5.1, 3.9, 2.5, 1.8]},
+      "MH_JALNA":  {"monthly_et0_mm_day": [4.3, 5.1, 5.9, 6.8, 7.2, 5.8, 4.3, 4.1, 4.4, 4.5, 4.0, 3.8]}
+    },
+    "states": {
+      "STATE_MH": {"monthly_et0_mm_day": [4.1, 4.9, 5.7, 6.6, 7.0, 5.6, 4.0, 3.8, 4.3, 4.5, 3.9, 3.6]},
+      "STATE_HR": {"monthly_et0_mm_day": [2.0, 2.9, 4.2, 6.2, 7.7, 7.9, 6.7, 5.7, 5.2, 4.0, 2.6, 1.9]},
+      "STATE_PB": {"monthly_et0_mm_day": [1.9, 2.7, 4.0, 5.9, 7.4, 7.7, 6.5, 5.5, 5.0, 3.8, 2.4, 1.8]},
+      "STATE_RJ": {"monthly_et0_mm_day": [2.6, 3.6, 5.2, 7.0, 8.4, 8.6, 6.9, 5.9, 5.6, 4.6, 3.2, 2.5]},
+      "STATE_GJ": {"monthly_et0_mm_day": [3.4, 4.2, 5.6, 7.0, 7.9, 7.0, 5.3, 4.7, 5.1, 5.0, 4.0, 3.3]},
+      "STATE_UP": {"monthly_et0_mm_day": [2.1, 3.0, 4.4, 6.2, 7.7, 7.6, 5.8, 5.0, 4.8, 3.9, 2.7, 2.0]},
+      "STATE_MP": {"monthly_et0_mm_day": [3.0, 3.9, 5.3, 6.9, 7.8, 6.6, 4.6, 4.1, 4.7, 4.6, 3.5, 2.9]},
+      "STATE_KA": {"monthly_et0_mm_day": [4.3, 5.0, 5.8, 6.1, 5.8, 4.5, 3.8, 3.8, 4.1, 4.0, 3.7, 3.7]}
+    }
+  },
+  "district_soil_baseline": {
+    "districts": {
+      "HR_KARNAL": {"n_kg_ha": 250, "p_kg_ha": 20, "k_kg_ha": 190, "ph": 8.1, "ec_ds_m": 0.6, "oc_pct": 0.55, "confidence": "provisional"},
+      "MH_NASHIK": {"n_kg_ha": 240, "p_kg_ha": 15, "k_kg_ha": 300, "ph": 7.5, "ec_ds_m": 0.4, "oc_pct": 0.60, "confidence": "provisional"},
+      "MH_JALNA":  {"n_kg_ha": 220, "p_kg_ha": 11, "k_kg_ha": 280, "ph": 8.4, "ec_ds_m": 0.7, "oc_pct": 0.45, "confidence": "provisional"}
+    },
+    "states": {
+      "STATE_MH": {"n_kg_ha": 230, "p_kg_ha": 14, "k_kg_ha": 290, "ph": 7.9, "ec_ds_m": 0.5, "oc_pct": 0.55, "confidence": "provisional"},
+      "STATE_HR": {"n_kg_ha": 245, "p_kg_ha": 19, "k_kg_ha": 185, "ph": 8.0, "ec_ds_m": 0.7, "oc_pct": 0.52, "confidence": "provisional"},
+      "STATE_PB": {"n_kg_ha": 260, "p_kg_ha": 22, "k_kg_ha": 175, "ph": 8.0, "ec_ds_m": 0.5, "oc_pct": 0.50, "confidence": "provisional"},
+      "STATE_RJ": {"n_kg_ha": 200, "p_kg_ha": 12, "k_kg_ha": 270, "ph": 8.3, "ec_ds_m": 0.8, "oc_pct": 0.35, "confidence": "provisional"},
+      "STATE_GJ": {"n_kg_ha": 215, "p_kg_ha": 18, "k_kg_ha": 260, "ph": 8.1, "ec_ds_m": 0.8, "oc_pct": 0.48, "confidence": "provisional"},
+      "STATE_UP": {"n_kg_ha": 235, "p_kg_ha": 16, "k_kg_ha": 200, "ph": 7.9, "ec_ds_m": 0.6, "oc_pct": 0.45, "confidence": "provisional"},
+      "STATE_MP": {"n_kg_ha": 225, "p_kg_ha": 15, "k_kg_ha": 310, "ph": 7.6, "ec_ds_m": 0.4, "oc_pct": 0.52, "confidence": "provisional"},
+      "STATE_KA": {"n_kg_ha": 240, "p_kg_ha": 20, "k_kg_ha": 230, "ph": 6.9, "ec_ds_m": 0.4, "oc_pct": 0.58, "confidence": "provisional"}
+    }
+  },
+  "soil_rating_thresholds": {
+    "n_kg_ha": {"low_below": 280, "high_above": 560},
+    "p_kg_ha": {"low_below": 10, "high_above": 25},
+    "k_kg_ha": {"low_below": 108, "high_above": 280},
+    "oc_pct": {"low_below": 0.50, "high_above": 0.75},
+    "ph": {"acidic_below": 6.0, "alkaline_above": 8.5},
+    "ec_ds_m": {"normal_max": 1.0, "marginal_max": 2.0},
+    "stale_shc_years": 3
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "as_of": "2026-12-02",
+    "source_note": "Seed prices, normative costs and KUSUM benchmark for demonstration. BIS references are indicative and must be verified against current BIS publications before release. States top up or vary scheme rates."
+  },
+  "hydraulic_constants": {
+    "hw_c_by_material": {"pvc": 150, "hdpe": 150, "gi": 120, "unknown": 120},
+    "pipe_inner_mm": {"32": 29.0, "40": 36.6, "50": 46.0, "63": 58.0, "75": 69.0, "90": 83.0, "110": 101.4},
+    "efficiency_by_method": {"drip": 0.90, "sprinkler": 0.75},
+    "system_flow_lph_per_ha": {"drip": 20000, "sprinkler": 14000},
+    "availability_factor": 0.85,
+    "fittings_allowance": 1.10,
+    "velocity_limits_m_s": {"ok_max": 1.5, "high_max": 2.0},
+    "friction_limits_m_per_100m": {"ok_max": 3.0, "marginal_max": 6.0},
+    "run_spread_max_pct": 15,
+    "min_q_lph": 500,
+    "bucket_seconds": 15,
+    "diesel_default_hours": 8,
+    "zone_count_warn_above": 6,
+    "reduce_area_step_ha": 0.05
+  },
+  "reuse_rules": {
+    "starter_reuse": {"dol": "reuse_as_is", "star_delta": "reuse_as_is", "vfd": "reuse_as_is", "none": "replace", "unknown": "replace"},
+    "mainline_material_reuse": {"pvc": "reuse_as_is", "hdpe": "reuse_as_is", "gi": "reuse_with_adapter", "unknown": "reuse_as_is"},
+    "pump_reuse": "reuse_as_is",
+    "pump_age_flag_years": 15,
+    "pump_age_flag": "PUMP_AGE_HIGH",
+    "starter_unknown_flag": "AUDIT_STARTER_UNKNOWN",
+    "budget_very_low_flag": "AUDIT_BUDGET_VERY_LOW",
+    "diesel_flag": "KUSUM_COMPONENT_B_CANDIDATE",
+    "gateway": {"min_android_version": 8, "min_ram_gb": 1},
+    "budget_bands_inr_per_ha": {"constrained_below": 40000, "comfortable_above": 100000}
+  },
+  "required_bom_rules": {
+    "version": "1.0.0",
+    "design_area_decimals": 2,
+    "submain_step_m": 5,
+    "submain_velocity_limit_m_s": 1.5,
+    "submain_family": "PVC-SUB",
+    "mainline_family": "PVC-MAIN",
+    "valve_by_flow": [{"max_q_lph": 20000, "sku_id": "VLV-SOL-2"}, {"max_q_lph": null, "sku_id": "VLV-SOL-3"}],
+    "filter_by_flow": [{"max_q_lph": 20000, "sku_id": "FLT-DISC-2"}, {"max_q_lph": null, "sku_id": "FLT-DISC-3"}],
+    "methods": {
+      "drip": {
+        "lateral": {"sku_id": "DRP-LAT-16-1P6", "spacing_field": "row_spacing_m"},
+        "head": null,
+        "filter": true,
+        "fittings": {"sku_id": "FIT-DRIP-LOT", "coverage_ha": 1.5}
+      },
+      "sprinkler": {
+        "lateral": {"sku_id": "SPR-LAT-HDPE-40", "spacing_field": "sprinkler_grid_m"},
+        "head": {"sku_id": "SPR-HEAD-12", "spacing_field": "sprinkler_grid_m"},
+        "filter": false,
+        "fittings": {"sku_id": "FIT-SPR-LOT", "coverage_ha": 5.0}
+      }
+    },
+    "shared": ["CTL-ESP32-KIT", "ENC-CABLE-LOT"],
+    "optional": [{"sku_id": "GW-ANDROID-KIT", "when": "not_gateway_qualified"}],
+    "adapter_sku_gi": "ADP-GI-ADAPTER",
+    "starter_sku_by_pump_type": {"electric_3phase": "STR-DOL-3PH", "electric_1phase": "STR-1PH"},
+    "pump_price_inr_per_hp": {"electric_3phase": 9000, "electric_1phase": 8000, "diesel": 12000, "solar": 25000},
+    "storage_sku": "TNK-STOR-1000L"
+  },
+  "catalog_prices": [
+    {"sku_id": "DRP-LAT-16-1P6", "name_en": "Inline drip lateral 16 mm, 1.6 LPH @ 0.30 m", "name_hi": "इनलाइन ड्रिप लेटरल 16 मिमी, 1.6 LPH @ 0.30 मी", "unit": "m", "unit_price_inr": 4, "pack_size": 50, "pmksy_eligible": true, "bis_required": true, "bis_standard_ref": "IS 13488"},
+    {"sku_id": "SPR-LAT-HDPE-40", "name_en": "HDPE sprinkler lateral 40 mm", "name_hi": "HDPE स्प्रिंकलर लेटरल 40 मिमी", "unit": "m", "unit_price_inr": 8, "pack_size": 10, "pmksy_eligible": true, "bis_required": true, "bis_standard_ref": "IS 14151"},
+    {"sku_id": "SPR-HEAD-12", "name_en": "Sprinkler head (12 m grid)", "name_hi": "स्प्रिंकलर हेड (12 मी ग्रिड)", "unit": "pcs", "unit_price_inr": 100, "pack_size": 1, "pmksy_eligible": true, "bis_required": true, "bis_standard_ref": "IS 12232"},
+    {"sku_id": "PVC-SUB-32", "name_en": "PVC submain 32 mm", "name_hi": "PVC सबमेन 32 मिमी", "unit": "m", "unit_price_inr": 55, "pack_size": 6, "pmksy_eligible": true, "bis_required": true, "bis_standard_ref": "IS 4985"},
+    {"sku_id": "PVC-SUB-40", "name_en": "PVC submain 40 mm", "name_hi": "PVC सबमेन 40 मिमी", "unit": "m", "unit_price_inr": 70, "pack_size": 6, "pmksy_eligible": true, "bis_required": true, "bis_standard_ref": "IS 4985"},
+    {"sku_id": "PVC-SUB-50", "name_en": "PVC submain 50 mm", "name_hi": "PVC सबमेन 50 मिमी", "unit": "m", "unit_price_inr": 95, "pack_size": 6, "pmksy_eligible": true, "bis_required": true, "bis_standard_ref": "IS 4985"},
+    {"sku_id": "PVC-SUB-63", "name_en": "PVC submain 63 mm", "name_hi": "PVC सबमेन 63 मिमी", "unit": "m", "unit_price_inr": 120, "pack_size": 6, "pmksy_eligible": true, "bis_required": true, "bis_standard_ref": "IS 4985"},
+    {"sku_id": "PVC-SUB-75", "name_en": "PVC submain 75 mm", "name_hi": "PVC सबमेन 75 मिमी", "unit": "m", "unit_price_inr": 140, "pack_size": 6, "pmksy_eligible": true, "bis_required": true, "bis_standard_ref": "IS 4985"},
+    {"sku_id": "PVC-SUB-90", "name_en": "PVC submain 90 mm", "name_hi": "PVC सबमेन 90 मिमी", "unit": "m", "unit_price_inr": 185, "pack_size": 6, "pmksy_eligible": true, "bis_required": true, "bis_standard_ref": "IS 4985"},
+    {"sku_id": "PVC-SUB-110", "name_en": "PVC submain 110 mm", "name_hi": "PVC सबमेन 110 मिमी", "unit": "m", "unit_price_inr": 260, "pack_size": 6, "pmksy_eligible": true, "bis_required": true, "bis_standard_ref": "IS 4985"},
+    {"sku_id": "PVC-MAIN-32", "name_en": "PVC mainline 32 mm", "name_hi": "PVC मेनलाइन 32 मिमी", "unit": "m", "unit_price_inr": 55, "pack_size": 6, "pmksy_eligible": true, "bis_required": true, "bis_standard_ref": "IS 4985"},
+    {"sku_id": "PVC-MAIN-40", "name_en": "PVC mainline 40 mm", "name_hi": "PVC मेनलाइन 40 मिमी", "unit": "m", "unit_price_inr": 70, "pack_size": 6, "pmksy_eligible": true, "bis_required": true, "bis_standard_ref": "IS 4985"},
+    {"sku_id": "PVC-MAIN-50", "name_en": "PVC mainline 50 mm", "name_hi": "PVC मेनलाइन 50 मिमी", "unit": "m", "unit_price_inr": 95, "pack_size": 6, "pmksy_eligible": true, "bis_required": true, "bis_standard_ref": "IS 4985"},
+    {"sku_id": "PVC-MAIN-63", "name_en": "PVC mainline 63 mm", "name_hi": "PVC मेनलाइन 63 मिमी", "unit": "m", "unit_price_inr": 120, "pack_size": 6, "pmksy_eligible": true, "bis_required": true, "bis_standard_ref": "IS 4985"},
+    {"sku_id": "PVC-MAIN-75", "name_en": "PVC mainline 75 mm", "name_hi": "PVC मेनलाइन 75 मिमी", "unit": "m", "unit_price_inr": 140, "pack_size": 6, "pmksy_eligible": true, "bis_required": true, "bis_standard_ref": "IS 4985"},
+    {"sku_id": "PVC-MAIN-90", "name_en": "PVC mainline 90 mm", "name_hi": "PVC मेनलाइन 90 मिमी", "unit": "m", "unit_price_inr": 185, "pack_size": 6, "pmksy_eligible": true, "bis_required": true, "bis_standard_ref": "IS 4985"},
+    {"sku_id": "PVC-MAIN-110", "name_en": "PVC mainline 110 mm", "name_hi": "PVC मेनलाइन 110 मिमी", "unit": "m", "unit_price_inr": 260, "pack_size": 6, "pmksy_eligible": true, "bis_required": true, "bis_standard_ref": "IS 4985"},
+    {"sku_id": "FLT-DISC-2", "name_en": "Disc filter 2 inch, 120 mesh", "name_hi": "डिस्क फ़िल्टर 2 इंच, 120 मेश", "unit": "pcs", "unit_price_inr": 6500, "pack_size": 1, "pmksy_eligible": true, "bis_required": true, "bis_standard_ref": "IS 14743"},
+    {"sku_id": "FLT-DISC-3", "name_en": "Disc filter 3 inch, 120 mesh", "name_hi": "डिस्क फ़िल्टर 3 इंच, 120 मेश", "unit": "pcs", "unit_price_inr": 9800, "pack_size": 1, "pmksy_eligible": true, "bis_required": true, "bis_standard_ref": "IS 14743"},
+    {"sku_id": "FIT-DRIP-LOT", "name_en": "Take-offs, grommets, tees, end caps", "name_hi": "टेक-ऑफ़, ग्रोमेट, टी, एंड कैप", "unit": "lot", "unit_price_inr": 16750, "pack_size": 1, "pmksy_eligible": true, "bis_required": true, "bis_standard_ref": "IS 13488"},
+    {"sku_id": "FIT-SPR-LOT", "name_en": "Sprinkler fittings lot (risers, couplers, tees)", "name_hi": "स्प्रिंकलर फिटिंग लॉट (राइज़र, कप्लर, टी)", "unit": "lot", "unit_price_inr": 12480, "pack_size": 1, "pmksy_eligible": true, "bis_required": true, "bis_standard_ref": "IS 14151"},
+    {"sku_id": "VLV-SOL-2", "name_en": "Solenoid valve 2 inch", "name_hi": "सोलेनॉइड वाल्व 2 इंच", "unit": "pcs", "unit_price_inr": 2100, "pack_size": 1, "pmksy_eligible": false, "bis_required": false, "bis_standard_ref": null},
+    {"sku_id": "VLV-SOL-3", "name_en": "Solenoid valve 3 inch", "name_hi": "सोलेनॉइड वाल्व 3 इंच", "unit": "pcs", "unit_price_inr": 3800, "pack_size": 1, "pmksy_eligible": false, "bis_required": false, "bis_standard_ref": null},
+    {"sku_id": "CTL-ESP32-KIT", "name_en": "ESP32 node, CT current sensor, relay", "name_hi": "ESP32 नोड, CT करंट सेंसर, रिले", "unit": "pcs", "unit_price_inr": 4800, "pack_size": 1, "pmksy_eligible": false, "bis_required": false, "bis_standard_ref": null},
+    {"sku_id": "ENC-CABLE-LOT", "name_en": "Weatherproof enclosure and cabling", "name_hi": "मौसमरोधी बॉक्स और केबल", "unit": "lot", "unit_price_inr": 3200, "pack_size": 1, "pmksy_eligible": false, "bis_required": false, "bis_standard_ref": null},
+    {"sku_id": "GW-ANDROID-KIT", "name_en": "Gateway kit (phone mount, charger, cable)", "name_hi": "गेटवे किट (फ़ोन माउंट, चार्जर, केबल)", "unit": "pcs", "unit_price_inr": 2500, "pack_size": 1, "pmksy_eligible": false, "bis_required": false, "bis_standard_ref": null},
+    {"sku_id": "ADP-GI-ADAPTER", "name_en": "GI to PVC adapter", "name_hi": "GI से PVC अडैप्टर", "unit": "pcs", "unit_price_inr": 450, "pack_size": 1, "pmksy_eligible": false, "bis_required": false, "bis_standard_ref": null},
+    {"sku_id": "STR-DOL-3PH", "name_en": "DOL starter, 3-phase", "name_hi": "DOL स्टार्टर, 3-फेज़", "unit": "pcs", "unit_price_inr": 3200, "pack_size": 1, "pmksy_eligible": false, "bis_required": false, "bis_standard_ref": null},
+    {"sku_id": "STR-1PH", "name_en": "Starter, single-phase", "name_hi": "स्टार्टर, सिंगल-फेज़", "unit": "pcs", "unit_price_inr": 2800, "pack_size": 1, "pmksy_eligible": false, "bis_required": false, "bis_standard_ref": null},
+    {"sku_id": "TNK-STOR-1000L", "name_en": "Storage tank (per litre)", "name_hi": "भंडारण टैंक (प्रति लीटर)", "unit": "l", "unit_price_inr": 9, "pack_size": 1000, "pmksy_eligible": false, "bis_required": false, "bis_standard_ref": null}
+  ],
+  "pmksy_rates": {
+    "small_marginal_max_ha": 2,
+    "rate_small_marginal_pct": 55,
+    "rate_other_pct": 45,
+    "area_cap_ha": 5
+  },
+  "pmksy_normative_costs": [
+    {"method": "drip", "key": "drip_row_crop", "normative_cost_inr_per_ha": 80000, "source_note": "Seed; indicative"},
+    {"method": "sprinkler", "key": "sprinkler_portable", "normative_cost_inr_per_ha": 28000, "source_note": "Seed; indicative"}
+  ],
+  "kusum_rules": {
+    "component_c": {"requires_pump_types": ["electric_3phase", "electric_1phase"], "title_en": "Solarisation of an existing grid pump", "title_hi": "मौजूदा ग्रिड पंप का सोलरीकरण"},
+    "component_b": {"matches_pump_types": ["diesel"], "matches_power_sources": ["diesel", "solar_standalone"], "title_en": "Standalone solar pump", "title_hi": "स्टैंडअलोन सोलर पंप"},
+    "cfa_hp_cap": 7.5,
+    "cfa_central_pct": 30,
+    "benchmark_inr_per_hp": 90000,
+    "note_en": "State share and farmer share vary by state; check your state nodal agency and its open windows.",
+    "note_hi": "राज्य और किसान का हिस्सा राज्य अनुसार बदलता है; अपने राज्य की नोडल एजेंसी और खुली खिड़कियाँ जाँचें।",
+    "state_windows": {}
+  }
+}
