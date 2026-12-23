@@ -7,7 +7,7 @@ from app.db import MemoryStore
 from app.db_postgres import PostgresStore
 from app.errors import KhetError, khet_error_handler, validation_error_handler
 from app.gates.guard import GateLockMiddleware
-from app.routers import copilot, gates, health, plan, presets, simulator, stages
+from app.routers import copilot, gates, health, plan, presets, simulator, stages, telemetry
 
 
 def create_app(store=None, settings=None) -> FastAPI:
@@ -34,6 +34,7 @@ def create_app(store=None, settings=None) -> FastAPI:
     app.include_router(stages.router)
     app.include_router(plan.router)
     app.include_router(simulator.router)
+    app.include_router(telemetry.router)
     app.include_router(gates.router)
     app.include_router(copilot.router)
     return app

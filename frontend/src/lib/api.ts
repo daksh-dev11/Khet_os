@@ -1,4 +1,4 @@
-import type { AuditRetrofitRequest, CopilotAnswer, GateState, GateSubmitBody, HydraulicsRequest, KvkNearestRequest, Locale, PlotAnalyzeRequest, PresetApplyResponse, SimulatorProfileResponse, SoilClassifyRequest, SubsidyMatchRequest } from "@/types/khet";
+import type { AuditRetrofitRequest, CopilotAnswer, GateState, GateSubmitBody, HydraulicsRequest, KvkNearestRequest, Locale, PlotAnalyzeRequest, PresetApplyResponse, SimulatorProfileResponse, SoilClassifyRequest, SubsidyMatchRequest, TelemetryLatestResponse } from "@/types/khet";
 interface ApiEnvelope<T> { data:T; gates:Record<string,GateState>; stage_updated_at:Record<string,string>; server_time:string }
 
 export class ApiError extends Error {
@@ -13,8 +13,8 @@ const base = process.env.NEXT_PUBLIC_API_BASE ?? (
 );
 export const SESSION_RECOVERY_EVENT = "khet-session-recovery";
 
-const WAKE_TIMEOUT_MS = 15_000;
-const WAKE_RETRY_DELAYS_MS = [1_000, 2_000];
+const WAKE_TIMEOUT_MS = 30_000;
+const WAKE_RETRY_DELAYS_MS = [2_000, 4_000, 8_000];
 
 export function safeUuid(): string {
   const cryptoObject = globalThis.crypto;
@@ -124,6 +124,7 @@ export const hydraulicsCheck = (body: HydraulicsRequest) => post<ApiEnvelope<{hy
 export const subsidyMatch = (body: SubsidyMatchRequest) => post<ApiEnvelope<{subsidy:unknown}>>("/v1/subsidy/match", body);
 export const compilePlan = () => post<ApiEnvelope<{plan:unknown}>>("/v1/plan/compile", {});
 export const simulatorProfile = () => post<ApiEnvelope<{plan:{simulator_profile:SimulatorProfileResponse}}>>("/v1/simulator/profile", {});
+export const getTelemetryLatest = () => request<TelemetryLatestResponse | null>("/v1/telemetry/latest", { method: "GET" }, true);
 export const submitGate = (gateId: string, body: GateSubmitBody) => post<ApiEnvelope<{gate:unknown;plan_status:string|null}>>(`/v1/gates/${gateId}/submit`, body);
 export const applyPreset = (presetId: string, stage: number) => post<PresetApplyResponse>(`/v1/presets/${presetId}/apply?stage=${stage}`, {});
 export const copilotAsk = (question: string, locale: Locale) => post<CopilotAnswer>("/v1/copilot/ask", {locale, question});

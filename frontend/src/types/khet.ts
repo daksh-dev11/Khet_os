@@ -108,6 +108,16 @@ export interface SimulatorProfileResponse {
   voltage_v_series: number[]; soil_moisture_pct_series: number[]; dry_current_a_series: number[];
   dry_flow_lph_series: number[]; zones: Array<{zone_id:string;valve_id:string;run_minutes:number}>;
 }
+export interface TelemetryLatestResponse {
+  current_a: number;
+  flow_lph: number;
+  voltage_v: number;
+  soil_moisture_pct: number;
+  valve_id: string | null;
+  source: string;
+  fault: "dry_run" | "overcurrent" | null;
+  received_at: string;
+}
 export interface PlanCompiled {
   status: string; confidence: string; zone_count: number; zones: Zone[]; delta_bom: BomLine[];
   reused_items: ReusedItem[]; optional_lines: OptionalLine[]; gross_inr: number;

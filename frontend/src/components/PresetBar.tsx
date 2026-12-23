@@ -13,7 +13,7 @@ export function PresetBar() {
   const stageMatch=pathname.match(/\/stage\/([1-6])/); const current=stageMatch?Number(stageMatch[1]):1;
   const pill="shrink-0 inline-flex items-center justify-center min-h-[48px] min-w-[48px] px-4 border-2 border-slate-900 rounded bg-paper text-base font-semibold text-ink whitespace-nowrap transition-colors duration-100 active:bg-[#EDEBE5] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-slate-900";
   async function navigateWithPreset(presetId:string,targetStage:number){setBusy(true);setError(null);try{await applyPreset(presetId,targetStage);router.push(`/stage/${targetStage}`);}catch(cause){setError(cause instanceof ApiError?cause.code:"REQUEST_VALIDATION_FAILED");}finally{setBusy(false);}}
-  return <nav aria-label={t("preset.bar_title")} className="flex items-center gap-3 overflow-x-auto -mx-4 px-4 pb-3">
+  return <nav aria-label={t("preset.bar_title")} className="scrollbar-hidden flex items-center gap-3 overflow-x-auto -mx-4 px-4 pb-3">
     {presets.map(([id,label])=><button key={id} type="button" disabled={busy} onClick={()=>void navigateWithPreset(id,current)} className={`${pill} ${snapshot.preset_id===id?"bg-slate-900 text-white":""}`}>{t(label)}</button>)}
     <span className="h-8 w-px bg-slate-900 shrink-0" aria-hidden="true"/>
     {[1,2,3,4,5,6].map(n=>{

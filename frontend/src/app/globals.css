@@ -3,6 +3,8 @@
 @tailwind utilities;
 
 html { -webkit-text-size-adjust: 100%; }
+.scrollbar-hidden { scrollbar-width: none; -ms-overflow-style: none; }
+.scrollbar-hidden::-webkit-scrollbar { display: none; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 @page { size: A5 portrait; margin: 8mm; }
 @media print {
