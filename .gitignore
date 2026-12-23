@@ -5,6 +5,8 @@ __pycache__
 .venv
 .env
 .env.local
+*.tsbuildinfo
+.playwright-mcp/
 frontend/public/data
 frontend/public/presets
 frontend/public/sw.js

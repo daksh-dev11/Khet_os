@@ -71,6 +71,7 @@
     "plot.use_location": "Use my location",
     "plot.undo": "Undo",
     "plot.clear": "Clear",
+    "plot.reset_corners": "Reset corners",
     "plot.draw_hint": "Tap the map to drop a pin, then tap each corner of your field.",
     "plot.factor_used": "Bigha factor used: {factor} ha per bigha",
     "plot.crop": "Crop",

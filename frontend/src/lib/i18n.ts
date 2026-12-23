@@ -30,7 +30,7 @@ export function setLocale(locale: Locale) {
 }
 export function getLocale(): Locale { return active; }
 export function t(key: string, vars?: Record<string,string|number>): string {
-  const file = cache.get(active);
+  const file = cache.get(active) ?? cache.get("en");
   let value = file?.strings[key] ?? key;
   if (vars) for (const [name, replacement] of Object.entries(vars)) value = value.replaceAll(`{${name}}`, String(replacement));
   return value;

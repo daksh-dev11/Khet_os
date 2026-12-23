@@ -71,6 +71,7 @@
     "plot.use_location": "मेरी लोकेशन इस्तेमाल करें",
     "plot.undo": "पूर्ववत",
     "plot.clear": "मिटाएँ",
+    "plot.reset_corners": "कोने रीसेट करें",
     "plot.draw_hint": "पिन लगाने के लिए नक्शे को छुएँ, फिर खेत का हर कोना छुएँ।",
     "plot.factor_used": "इस्तेमाल हुआ बीघा गुणक: {factor} हे. प्रति बीघा",
     "plot.crop": "फसल",

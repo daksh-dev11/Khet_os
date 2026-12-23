@@ -1,31 +1,46 @@
 "use client";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import type { GateState, VerificationMode } from "@/types/khet";
 import { card, cardLabel, btn, fieldHint } from "@/lib/ui";
 import { t } from "@/lib/i18n";
-import { submitGate } from "@/lib/api";
+import { ApiError, submitGate } from "@/lib/api";
 import { requiredChecks } from "@/lib/gates";
-import type { Snapshot } from "@/lib/session";
+import { useKhet, type Snapshot } from "@/lib/session";
 import { StatusBadge } from "./StatusBadge";
 import { GateCheckRow } from "./GateCheckRow";
 import { Notice } from "./Notice";
 import { PillGroup } from "./PillGroup";
 
 export function GateCard({gateId,snapshot,onSubmitted,extraEvidence,electrician=false,dryRunPassed=true,presetActive=false}:{gateId:"G1"|"G2"|"G3"|"G4"|"G5"|"G6";snapshot:Snapshot;onSubmitted?:()=>void;extraEvidence?:Record<string,unknown>;electrician?:boolean;dryRunPassed?:boolean;presetActive?:boolean}) {
+  const {applyEnvelope}=useKhet();const router=useRouter();
   const n=Number(gateId.slice(1)); const gate=snapshot.gates[gateId];
   const status=gate?.status??"locked";
   const [checks,setChecks]=useState<Record<string,boolean>>(gate?.checks??{});
   const [mode,setMode]=useState<VerificationMode|undefined>(gate?.verification_mode??undefined);
+  const [error,setError]=useState<string|null>(null);
   const keys=requiredChecks(n,snapshot);
   const all=keys.every(k=>checks[k]);
   async function submit(reconfirm=false) {
     if (!gate?.input_hash) return;
-    await submitGate(gateId,{input_hash:gate.input_hash,checks,reconfirm,evidence:{...(extraEvidence??{})},verification_mode:mode??null});
-    onSubmitted?.();
+    setError(null);
+    try {
+      const env=await submitGate(gateId,{input_hash:gate.input_hash,checks,reconfirm,evidence:{...(extraEvidence??{})},verification_mode:mode??null});
+      await applyEnvelope(env);
+      onSubmitted?.();
+      if(n<6)router.push(`/stage/${n+1}`);
+    } catch(cause) {
+      if(cause instanceof ApiError&&cause.status===409&&snapshot.gates[gateId]?.status==="passed") {
+        if(n<6)router.push(`/stage/${n+1}`);
+        return;
+      }
+      setError(cause instanceof ApiError?cause.code:"REQUEST_VALIDATION_FAILED");
+    }
   }
-  const next = <button className={btn.secondary} onClick={()=>location.pathname=`/stage/${n+1}`}>{t("common.next_stage")}</button>;
+  const next = <button className={btn.secondary} onClick={()=>router.push(`/stage/${n+1}`)}>{t("common.next_stage")}</button>;
   return <section className={card}>
     <div className="flex items-center justify-between gap-3 border-b border-line pb-2"><h2 className={cardLabel}>{t("gate.title")}</h2><StatusBadge status={status}/></div>
+    {error&&<Notice tone="error"><span role="alert">{t(`code.${error}`)}</span></Notice>}
     {status==="rejected"&&gate?.rejected_reason&&<Notice tone="error">{t(`code.${gate.rejected_reason}`)}</Notice>}
     <ul className="flex flex-col gap-3">
       {keys.map((k) => (

@@ -9,7 +9,7 @@ export interface GateState {
   verification_mode: VerificationMode | null;
   checks: Record<string, boolean>;
   evidence: Record<string, unknown>;
-  input_hash: string;
+  input_hash: string | null;
   verified_at: string | null;
   rejected_reason: string | null;
 }
@@ -19,7 +19,7 @@ export interface ErrorBody {
 export interface Envelope<T> {
   data: T;
   gates: Record<string, GateState>;
-  stage_updated_at: string;
+  stage_updated_at: Record<string, string>;
   server_time: string;
 }
 
@@ -87,24 +87,33 @@ export interface SubsidySection {
   price_basis: string; scheme_mode: string; kusum: KusumSection; flags: string[];
   [key: string]: unknown;
 }
-export interface BomLine { sku_id: string; name_en: string; name_hi: string; qty: number; unit: string; unit_price_inr: number; line_total_inr: number; pmksy_eligible: boolean; bis_required: boolean; bis_standard_ref: string | null }
-export interface ReusedItem { sku_id: string; name_en: string; name_hi: string; qty: number; unit: string }
-export interface OptionalLine { sku_id: string; name_en: string; name_hi: string; qty: number; unit: string; unit_price_inr: number; line_total_inr: number }
+export interface BomLine { sku_id: string; name_en: string; name_hi: string; unit: string; required_qty: number; reused_qty: number; delta_qty: number; reuse_status: string; unit_price_inr: number; line_total_inr: number; pmksy_eligible: boolean; bis_required: boolean; bis_standard_ref: string | null; zone_ids: string[] }
+export interface ReusedItem { sku_id: string; name_en: string; name_hi: string; reused_qty: number; reuse_status: string }
+export interface OptionalLine { sku_id: string; name_en: string; name_hi: string; unit_price_inr: number; counted_in_gross: false }
 export interface Zone { zone_id: string; valve_id: string; area_ha: number; zone_area_ha: number; run_minutes: number; start_time_local: string; polygon: { type: "Polygon"; coordinates: number[][][] } }
-export interface ScheduleDay { day: number; date: string; owner: string; title_en: string; title_hi: string; tasks_en: string[]; tasks_hi: string[] }
-export interface IrrigationSlot { zone_id: string; valve_id: string; run_minutes: number; start_time_local: string }
-export interface MandiCard { issued_on: string; crop_name_en: string; crop_name_hi: string; area_ha: number; area_acres: number; zone_count: number; zone_area_ha: number; delta_bom: BomLine[]; reused_do_not_sell: ReusedItem[]; docs_checklist_en: string[]; docs_checklist_hi: string[]; bis_note_en: string; bis_note_hi: string; disclaimer_en: string; disclaimer_hi: string; gross_inr: number }
-export interface ElectricianCard { plan_confidence: string; starter_type: string; rated_current_a: number; dry_run_threshold_a: number; overcurrent_threshold_a: number; electrician_check_flag: boolean; wiring_steps_en: string[]; wiring_steps_hi: string[]; safety_line_en: string; safety_line_hi: string }
+export interface ScheduleDay { day: number; date: string; owner: string; title_en: string; title_hi: string; tasks: Array<{en:string;hi:string}> }
+export interface IrrigationSlot { zone_id: string; start_time_local: string; run_minutes: number }
+export interface BilingualText { en: string; hi: string }
+export interface MandiCard { issued_on: string; crop_id: string; crop_name_en: string; crop_name_hi: string; area_ha: number; area_acres: number; zone_count: number; zone_area_ha: number; delta_line_count: number; gross_inr: number; price_basis: string; reused_do_not_sell: BilingualText[]; docs_required: BilingualText[]; bis_note: BilingualText; disclaimer: BilingualText }
+export interface ElectricianCard { pump_type: string|null; starter_type: string; electrician_check_flag: boolean; rated_current_a: number; dry_run_threshold_a: number; overcurrent_threshold_a: number; wiring_steps: Array<{step:number;text:BilingualText}>; safety_line: BilingualText }
 export interface SimulatorProfile {
   basis: string; rated_current_a: number; dry_run_threshold_a: number; overcurrent_threshold_a: number;
   dry_run_confirm_s: number; dry_run_sim_current_a: number; series: Array<{ tick: number; zone_id: string; valve_id: string; current_a: number; flow_lph: number }>;
+}
+export interface SimulatorProfileResponse {
+  profile_basis: "electric"|"equivalent_electric_demo"; rated_current_a: number;
+  dry_run_threshold_a: number; overcurrent_threshold_a: number; dry_run_confirm_s: number;
+  dry_run_sim_current_a: number; expected_flow_lph: number; dry_flow_threshold_lph: number;
+  cooldown_s: number; series_len: number; current_a_series: number[]; flow_lph_series: number[];
+  voltage_v_series: number[]; soil_moisture_pct_series: number[]; dry_current_a_series: number[];
+  dry_flow_lph_series: number[]; zones: Array<{zone_id:string;valve_id:string;run_minutes:number}>;
 }
 export interface PlanCompiled {
   status: string; confidence: string; zone_count: number; zones: Zone[]; delta_bom: BomLine[];
   reused_items: ReusedItem[]; optional_lines: OptionalLine[]; gross_inr: number;
   flags: string[]; mandi_card: MandiCard; electrician_card: ElectricianCard;
   schedule_7d: ScheduleDay[]; irrigation_schedule: IrrigationSlot[];
-  simulator_profile: SimulatorProfile | null; [key: string]: unknown;
+  simulator_profile: SimulatorProfileResponse | null; [key: string]: unknown;
 }
 
 export interface PlotAnalyzeRequest { locale: Locale; preset_id?: string; pin: {lat:number;lng:number;accuracy_m:number|null}; polygon:{type:"Polygon";coordinates:number[][][]}; state_code:string|null; bigha_state_code:string|null; district_code:string|null; ha_per_bigha_override:number|null; crop_id:string; sowing_date:string }

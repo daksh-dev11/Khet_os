@@ -15,13 +15,27 @@ import { fmtInr,fmtAmp } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import { useKhet } from "@/lib/session";
 import { compilePlan,simulatorProfile } from "@/lib/api";
-import type { PlanCompiled,SimulatorProfile } from "@/types/khet";
+import type { PlanCompiled,SimulatorProfile,SimulatorProfileResponse } from "@/types/khet";
 
+function playbackProfile(profile:SimulatorProfileResponse):SimulatorProfile {
+ return {
+  basis:profile.profile_basis,
+  rated_current_a:profile.rated_current_a,
+  dry_run_threshold_a:profile.dry_run_threshold_a,
+  overcurrent_threshold_a:profile.overcurrent_threshold_a,
+  dry_run_confirm_s:profile.dry_run_confirm_s,
+  dry_run_sim_current_a:profile.dry_run_sim_current_a,
+  series:profile.current_a_series.map((current,index)=>{
+   const zone=profile.zones[index%profile.zones.length];
+   return {tick:index,zone_id:zone.zone_id,valve_id:zone.valve_id,current_a:current,flow_lph:profile.flow_lph_series[index]};
+  }),
+ };
+}
 export function Stage6(){
  const {snapshot,callStage,loading,error,online,locale}=useKhet();
  const plan=snapshot.plan;
  const gate=snapshot.gates.G5;
- const [profile,setProfile]=useState<SimulatorProfile|null>((plan?.simulator_profile as SimulatorProfile|null)??null);
+ const [profile,setProfile]=useState<SimulatorProfile|null>(()=>snapshot.simProfile as SimulatorProfile|null??(plan?.simulator_profile?playbackProfile(plan.simulator_profile):null));
  const [tested,setTested]=useState(false);
  const [mode,setMode]=useState("electrician_signed");
  useEffect(()=>{
@@ -47,6 +61,7 @@ export function Stage6(){
  const profileValue=profile;
  const zones=plan.zones;
  const schedule=plan.schedule_7d;
+ const scheduleValid=Array.isArray(schedule)&&schedule.every(day=>Array.isArray(day.tasks));
  return <StageShell stage={6} title={t("stage.6.title")} snapshot={snapshot} back="/stage/5">
   <ComputedCard loading={loading} error={error} offline={!online}>
    <div className="flex flex-col gap-3">
@@ -61,8 +76,8 @@ export function Stage6(){
       return <div key={zone.zone_id} className="min-h-[56px] border-b border-line flex items-center font-mono text-sm tabular-nums">{zone.zone_id} · {zone.valve_id} · {zone.area_ha.toFixed(2)} ha · {Math.round(slot?.run_minutes??zone.run_minutes)} min · {slot?.start_time_local??zone.start_time_local}</div>;
     })}</div>
     <BomTable delta={plan.delta_bom} reused={plan.reused_items} optional={plan.optional_lines}/>
-    <section className="flex flex-col gap-2"><h3 className="text-sm font-bold uppercase text-muted border-b border-line pb-2">{t("plan.schedule")}</h3>    {schedule.map(day=><article key={day.day} className="min-h-[56px] border-b border-line py-2"><p className="text-sm font-bold tabular-nums">{day.day} · {day.date} · {t(`plan.owner.${day.owner}`)}</p><p className="text-base font-bold">{locale==="hi"?day.title_hi:day.title_en}</p>{(locale==="hi"?day.tasks_hi:day.tasks_en).map((task,index)=><p key={index} className="text-sm">{task}</p>)}</article>)}</section>
-    <HandoverCards mandi={plan.mandi_card} electrician={plan.electrician_card}/>
+    <section className="flex flex-col gap-2"><h3 className="text-sm font-bold uppercase text-muted border-b border-line pb-2">{t("plan.schedule")}</h3>{scheduleValid?schedule.map(day=><article key={day.day} className="min-h-[56px] border-b border-line py-2"><p className="text-sm font-bold tabular-nums">{day.day} · {day.date} · {t(`plan.owner.${day.owner}`)}</p><p className="text-base font-bold">{locale==="hi"?day.title_hi:day.title_en}</p>{day.tasks.map((task,index)=><p key={index} className="text-sm">{locale==="hi"?task.hi:task.en}</p>)}</article>):<Notice tone="error">{t("code.REQUEST_VALIDATION_FAILED")}</Notice>}</section>
+    <HandoverCards mandi={plan.mandi_card} electrician={plan.electrician_card} delta={plan.delta_bom}/>
     {!profileValue&&<Notice tone="warn">{t("code.SIM_PROFILE_UNAVAILABLE")}</Notice>}
     {profileValue&&<SimulatorPanel profile={profileValue} onTested={setTested}/>}
     <button className={btn.secondary} onClick={()=>void recompile()}>{t("plan.compile")}</button>
