@@ -13,6 +13,7 @@ import { t } from "@/lib/i18n";
 import { useKhet } from "@/lib/session";
 import { kvkNearest, soilClassify } from "@/lib/api";
 import { fmtHa } from "@/lib/format";
+import type { Rating3 } from "@/types/khet";
 
 export function Stage2(){
  const {snapshot,callStage,online}=useKhet(); const [mode,setMode]=useState(snapshot.soil?.mode??"shc_card"); const [selected,setSelected]=useState(snapshot.kvk?.kvk_selected_id??null);
@@ -21,6 +22,7 @@ export function Stage2(){
  useEffect(()=>{if(snapshot.gates.G1?.status==="passed")void callStage(()=>kvkNearest({kvk_selected_id:selected??undefined}) as never);},[]);
  async function calculate(){await callStage(()=>soilClassify({mode,sample_status:status,n_kg_ha:mode==="shc_card"?values.n_kg_ha:undefined,p_kg_ha:mode==="shc_card"?values.p_kg_ha:undefined,k_kg_ha:mode==="shc_card"?values.k_kg_ha:undefined,ph:mode==="shc_card"?values.ph:undefined,ec_ds_m:mode==="shc_card"?values.ec_ds_m:undefined,oc_pct:mode==="shc_card"?values.oc_pct:undefined,shc_issue_date:mode==="shc_card"?date:undefined,district_code:snapshot.plot?.district_code??null,kvk_selected_id:selected}) as never);}
  const nearest=snapshot.kvk?.nearest?.[0];
+ const rating=(value:Rating3)=>t(`class.${value}`);
  return <StageShell stage={2} title={t("stage.2.title")} snapshot={snapshot} back="/stage/1">
   <InputCard>
    {snapshot.kvk&&<KvkList items={snapshot.kvk.nearest} value={selected} onChange={setSelected}/>}
@@ -30,7 +32,7 @@ export function Stage2(){
    <div className="flex flex-col gap-2"><span className={fieldLabel}>{t("field.sample_status")}</span><PillGroup name="sample" value={status} onChange={setStatus} options={[{value:"not_collected",label:"sample.not_collected"},{value:"collected",label:"sample.collected"},{value:"submitted_to_kvk",label:"sample.submitted_to_kvk"}]}/></div>
   </InputCard>
   <ComputedCard empty={!snapshot.soil} loading={false} offline={!online}>
-   {snapshot.soil&&<><div className={kpiHero}><span className="text-sm font-semibold text-muted">{t("kvk.distance")}</span><span className={kpiHeroValue}>{nearest?.distance_km??0}</span><span className="text-base font-semibold text-muted">km</span></div><p className="text-base">{snapshot.soil.n_class} · {snapshot.soil.p_class} · {snapshot.soil.k_class}</p><p className="text-base">{snapshot.soil.oc_class} · {fmtHa(snapshot.soil.sampling_plan?.composite_samples??0)}</p></>}
+   {snapshot.soil&&<><div className={kpiHero}><span className="text-sm font-semibold text-muted">{t("kvk.distance_label")}</span><span className={kpiHeroValue}>{nearest?.distance_km??0}</span><span className="text-base font-semibold text-muted">{t("unit.km")}</span></div><p className="text-base">{rating(snapshot.soil.n_class)} · {rating(snapshot.soil.p_class)} · {rating(snapshot.soil.k_class)}</p><p className="text-base">{rating(snapshot.soil.oc_class)} · {fmtHa(snapshot.soil.sampling_plan?.composite_samples??0)}</p></>}
   </ComputedCard>
   <GateCard gateId="G2" snapshot={snapshot} extraEvidence={selected?{kvk_selected_id:selected}:{}}/>
  </StageShell>;

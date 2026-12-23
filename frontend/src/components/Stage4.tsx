@@ -49,8 +49,8 @@ export function Stage4(){
     {rejected&&snapshot.gates.G4?.rejected_reason&&snapshot.gates.G4.rejected_reason!== "HYD_WATER_DEFICIT"&&<Notice tone="error">{t(`code.${snapshot.gates.G4.rejected_reason}`)}</Notice>}
     <div className={kpiHero}><span className={kpiLabel}>{t("hyd.flow")}</span><span className={kpiHeroValue}>{fmtLph(hyd.q_lph)}</span><span className={kpiUnit}>LPH</span></div>
     <div className={kpiGrid}>
-     <div className={kpi}><span className={kpiLabel}>velocity m/s</span><span className={kpiValue}>{fmtM(hyd.velocity_m_s)}</span><span className={`${badge} ${badgeTone.info}`}>{hyd.velocity_class}</span></div>
-     <div className={kpi}><span className={kpiLabel}>HF / 100 m</span><span className={kpiValue}>{fmtM(hyd.hf_per_100m)}</span><span className={`${badge} ${badgeTone.info}`}>{hyd.friction_class}</span></div>
+     <div className={kpi}><span className={kpiLabel}>{t("hyd.velocity")}</span><span className={kpiValue}>{fmtM(hyd.velocity_m_s)}</span><span className={`${badge} ${badgeTone.info}`}>{t(`class.${hyd.velocity_class}`)}</span></div>
+     <div className={kpi}><span className={kpiLabel}>{t("hyd.friction")}</span><span className={kpiValue}>{fmtM(hyd.hf_per_100m)}</span><span className={`${badge} ${badgeTone.info}`}>{t(`class.${hyd.friction_class}`)}</span></div>
      <div className={kpi}><span className={kpiLabel}>{t("plan.zones")}</span><span className={kpiValue}>{hyd.zone_count}</span></div>
      <div className={kpi}><span className={kpiLabel}>{t("common.ha")}</span><span className={kpiValue}>{fmtHa(hyd.zone_area_ha)}</span></div>
      <div className={kpi}><span className={kpiLabel}>{t("hyd.zone_minutes")}</span><span className={kpiValue}>{fmtMin(hyd.zone_run_minutes)}</span></div>

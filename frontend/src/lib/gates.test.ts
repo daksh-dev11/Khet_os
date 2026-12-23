@@ -63,7 +63,7 @@ describe("required gate checks", () => {
       subsidy_rate_pct: 0,
       subsidy_area_ha: 0,
       not_subsidised_inr: 0,
-      price_basis: "",
+      price_basis: "catalog_estimate" as const,
       scheme_mode: "informational",
       kusum: {
         component: null,

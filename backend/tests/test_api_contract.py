@@ -37,6 +37,19 @@ async def test_api_contract(client):
     assert preflight.status_code == 200
     assert "x-device-id" in preflight.headers["access-control-allow-headers"].lower()
 
+    production_preflight = await client.options(
+        "/v1/health",
+        headers={
+            "Origin": "https://khet-os-two.vercel.app",
+            "Access-Control-Request-Method": "GET",
+            "Access-Control-Request-Headers": "content-type,x-device-id,x-session-id",
+        },
+    )
+    assert production_preflight.status_code == 200
+    assert production_preflight.headers["access-control-allow-origin"] == (
+        "https://khet-os-two.vercel.app"
+    )
+
     health = await client.get("/v1/health")
     assert health.status_code == 200
     assert health.json()["data_version"].startswith("sha256:")

@@ -35,7 +35,8 @@ const Context = createContext<ContextValue|null>(null);
 
 export function SessionProvider({children}:{children:ReactNode}) {
   const router = useRouter();
-  const [locale, updateLocale] = useState<Locale>(() => typeof window !== "undefined" && localStorage.getItem("khet_locale")==="hi" ? "hi" : "en");
+  const [locale, updateLocale] = useState<Locale>("en");
+  const [localeReady, setLocaleReady] = useState(false);
   const [snapshot, setSnapshot] = useState<Snapshot>(emptySnapshot);
   const [online, setOnline] = useState(true);
   const [loading, setLoading] = useState(false);
@@ -50,6 +51,8 @@ export function SessionProvider({children}:{children:ReactNode}) {
   const [i18nVersion,setI18nVersion] = useState(0);
 
   useEffect(() => {
+    updateLocale(localStorage.getItem("khet_locale") === "hi" ? "hi" : "en");
+    setLocaleReady(true);
     setOnline(navigator.onLine);
     const restore = () => setOnline(navigator.onLine);
     window.addEventListener("online", restore); window.addEventListener("offline", restore);
@@ -112,6 +115,7 @@ export function SessionProvider({children}:{children:ReactNode}) {
   }, [snapshot,ready]);
 
   useEffect(() => {
+    if (!localeReady) return;
     let active = true;
     void (async () => {
       await loadLocale("en");
@@ -122,7 +126,7 @@ export function SessionProvider({children}:{children:ReactNode}) {
       setI18nVersion((version)=>version+1);
     })();
     return () => { active = false; };
-  }, [locale]);
+  }, [locale,localeReady]);
   const changeLocale = useCallback((value:Locale) => { updateLocale(value); }, []);
   const waitForReady = useCallback(() => ready
     ? Promise.resolve()

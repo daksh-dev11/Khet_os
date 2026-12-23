@@ -1,6 +1,6 @@
 "use client";
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { StageShell } from "./StageShell";
 import { ComputedCard } from "./ComputedCard";
 import { GateCard } from "./GateCard";
@@ -36,6 +36,7 @@ export function Stage6(){
  const plan=snapshot.plan;
  const gate=snapshot.gates.G5;
  const [profile,setProfile]=useState<SimulatorProfile|null>(()=>snapshot.simProfile as SimulatorProfile|null??(plan?.simulator_profile?playbackProfile(plan.simulator_profile):null));
+ const profileRequestStarted=useRef(false);
  const [tested,setTested]=useState(false);
  const [mode,setMode]=useState("electrician_signed");
  useEffect(()=>{
@@ -45,11 +46,17 @@ export function Stage6(){
   if(!plan)return;
   const cached=snapshot.simProfile as SimulatorProfile|null;
   if(cached){setProfile(cached);return;}
-  if(!online)return;
-  void callStage<{plan:{simulator_profile:unknown}}>(simulatorProfile).then(env=>{
+  if(plan.simulator_profile){
+   setProfile(playbackProfile(plan.simulator_profile));
+   return;
+  }
+  if(!online||profileRequestStarted.current)return;
+  profileRequestStarted.current=true;
+  void callStage<{plan:{simulator_profile:SimulatorProfileResponse}}>(simulatorProfile).then(env=>{
    if(env){
-    const profileValue=(env.data.plan as {simulator_profile:SimulatorProfile}).simulator_profile;
-    setProfile(profileValue);
+    setProfile(playbackProfile(env.data.plan.simulator_profile));
+   }else{
+    profileRequestStarted.current=false;
    }
   });
  },[plan,online,snapshot.simProfile,callStage]);

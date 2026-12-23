@@ -32,11 +32,15 @@ export function LeafletMap({mode,polygon,pin,zones,points,onChange}:LeafletMapPr
     map.on("click",(event:L.LeafletMouseEvent)=>{
       const current=propsRef.current;
       if(current.mode!=="draw")return;
+      if(!currentPinRef.current){
+        const selectedPin={lat:event.latlng.lat,lng:event.latlng.lng,accuracy_m:null};
+        currentPinRef.current=selectedPin;setCurrentPin(selectedPin);
+        current.onChange?.(ringRef.current,selectedPin);
+        return;
+      }
       const next=[...ringRef.current,[event.latlng.lat,event.latlng.lng]];
       ringRef.current=next;setRing(next);
-      const selectedPin=currentPinRef.current??{lat:event.latlng.lat,lng:event.latlng.lng,accuracy_m:null};
-      currentPinRef.current=selectedPin;setCurrentPin(selectedPin);
-      current.onChange?.(next,selectedPin);
+      current.onChange?.(next,currentPinRef.current);
     });
     return ()=>{map.remove();mapRef.current=null;cornerLayerRef.current=null;detailLayerRef.current=null;pinLayerRef.current=null;};
   },[]);

@@ -5,7 +5,6 @@ import type { Locale } from "@/types/khet";
 type I18nFile = { strings: Record<string,string>; plan_text: Record<string,string>; copilot_faq: Array<{id:string;keywords:string[];answer:string;placeholders:string[]}> };
 const cache = new Map<Locale, I18nFile>();
 let active: Locale = "en";
-if (typeof window !== "undefined") active = (localStorage.getItem("khet_locale") === "hi" ? "hi" : "en");
 
 export async function loadLocale(locale: Locale): Promise<I18nFile> {
   if (cache.has(locale)) return cache.get(locale)!;

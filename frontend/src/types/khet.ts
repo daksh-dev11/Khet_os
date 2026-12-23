@@ -1,4 +1,8 @@
 export type Locale = "en" | "hi";
+export type Rating3 = "low" | "medium" | "high";
+export type VelocityClass = "ok" | "high" | "excessive";
+export type FrictionClass = "ok" | "marginal" | "high";
+export type PriceBasis = "dealer_quote" | "catalog_estimate";
 export type GateStatus = "locked" | "active" | "awaiting_hitl" | "passed" | "rejected" | "invalidated";
 export type VerificationMode = "on_site" | "remote_attested" | "preset_attested" | "electrician_signed";
 
@@ -55,13 +59,19 @@ export interface SoilSection {
   mode: string; confidence: string; sample_status: string; district_code: string | null;
   baseline_source: string | null; shc_issue_date: string | null; n_kg_ha: number;
   p_kg_ha: number; k_kg_ha: number; ph: number; ec_ds_m: number; oc_pct: number;
-  n_class: string; p_class: string; k_class: string; ph_class: string; ec_class: string;
-  oc_class: string; advisory_flags: string[]; sampling_plan: SamplingPlan | null;
+  n_class: Rating3; p_class: Rating3; k_class: Rating3; ph_class: Rating3; ec_class: Rating3;
+  oc_class: Rating3; advisory_flags: string[]; sampling_plan: SamplingPlan | null;
 }
 export interface InventorySection {
   pump: { present: boolean; pump_type: string | null; hp: number | null; starter_type: string | null; age_years: number; reuse_status: string; starter_reuse_status: string };
   mainline: { present: boolean; diameter_mm: number | null; length_m: number | null; material: string | null; reuse_status: string };
   filter: { present: boolean; reuse_status: string };
+  sump_tank_l: number; existing_drip_ha: number; existing_sprinkler_ha: number;
+}
+export interface InventoryInput {
+  pump: { present: boolean; pump_type: string | null; hp: number | null; starter_type: string | null; age_years: number };
+  mainline: { present: boolean; diameter_mm: number | null; length_m: number | null; material: string | null };
+  filter: { present: boolean };
   sump_tank_l: number; existing_drip_ha: number; existing_sprinkler_ha: number;
 }
 export interface ResourcesSection {
@@ -71,8 +81,8 @@ export interface ResourcesSection {
   inventory: InventorySection; retrofit_flags: string[];
 }
 export interface HydraulicsSection {
-  q_lph: number; velocity_m_s: number; velocity_class: string; hf_per_100m: number;
-  friction_class: string; zone_count: number; zone_area_ha: number;
+  q_lph: number; velocity_m_s: number; velocity_class: VelocityClass; hf_per_100m: number;
+  friction_class: FrictionClass; zone_count: number; zone_area_ha: number;
   zone_run_minutes: number; total_run_minutes: number; water_sufficiency: string;
   deficit_pct: number; planned_area_ha: number; deficit_resolution: string | null;
   flags: string[]; [key: string]: unknown;
@@ -84,7 +94,7 @@ export interface KusumSection {
 export interface SubsidySection {
   gross_inr: number; pmksy_subsidy_inr: number; net_payable_inr: number; affordable: boolean;
   subsidy_rate_pct: number; subsidy_area_ha: number; not_subsidised_inr: number;
-  price_basis: string; scheme_mode: string; kusum: KusumSection; flags: string[];
+  price_basis: PriceBasis; scheme_mode: string; kusum: KusumSection; flags: string[];
   [key: string]: unknown;
 }
 export interface BomLine { sku_id: string; name_en: string; name_hi: string; unit: string; required_qty: number; reused_qty: number; delta_qty: number; reuse_status: string; unit_price_inr: number; line_total_inr: number; pmksy_eligible: boolean; bis_required: boolean; bis_standard_ref: string | null; zone_ids: string[] }
@@ -94,7 +104,7 @@ export interface Zone { zone_id: string; valve_id: string; area_ha: number; zone
 export interface ScheduleDay { day: number; date: string; owner: string; title_en: string; title_hi: string; tasks: Array<{en:string;hi:string}> }
 export interface IrrigationSlot { zone_id: string; start_time_local: string; run_minutes: number }
 export interface BilingualText { en: string; hi: string }
-export interface MandiCard { issued_on: string; crop_id: string; crop_name_en: string; crop_name_hi: string; area_ha: number; area_acres: number; zone_count: number; zone_area_ha: number; delta_line_count: number; gross_inr: number; price_basis: string; reused_do_not_sell: BilingualText[]; docs_required: BilingualText[]; bis_note: BilingualText; disclaimer: BilingualText }
+export interface MandiCard { issued_on: string; crop_id: string; crop_name_en: string; crop_name_hi: string; area_ha: number; area_acres: number; zone_count: number; zone_area_ha: number; delta_line_count: number; gross_inr: number; price_basis: PriceBasis; reused_do_not_sell: BilingualText[]; docs_required: BilingualText[]; bis_note: BilingualText; disclaimer: BilingualText }
 export interface ElectricianCard { pump_type: string|null; starter_type: string; electrician_check_flag: boolean; rated_current_a: number; dry_run_threshold_a: number; overcurrent_threshold_a: number; wiring_steps: Array<{step:number;text:BilingualText}>; safety_line: BilingualText }
 export interface SimulatorProfile {
   basis: string; rated_current_a: number; dry_run_threshold_a: number; overcurrent_threshold_a: number;
@@ -129,7 +139,7 @@ export interface PlanCompiled {
 export interface PlotAnalyzeRequest { locale: Locale; preset_id?: string; pin: {lat:number;lng:number;accuracy_m:number|null}; polygon:{type:"Polygon";coordinates:number[][][]}; state_code:string|null; bigha_state_code:string|null; district_code:string|null; ha_per_bigha_override:number|null; crop_id:string; sowing_date:string }
 export interface KvkNearestRequest { kvk_selected_id?: string }
 export interface SoilClassifyRequest { mode:string; sample_status:string; n_kg_ha?:number|null; p_kg_ha?:number|null; k_kg_ha?:number|null; ph?:number|null; ec_ds_m?:number|null; oc_pct?:number|null; shc_issue_date?:string|null; district_code?:string|null; kvk_selected_id?:string|null }
-export interface AuditRetrofitRequest { budget_inr:number; smartphone_comfort:string; network_type:string; has_spare_android:boolean; spare_android:{android_version:number;ram_gb:number}|null; inventory: InventorySection }
+export interface AuditRetrofitRequest { budget_inr:number; smartphone_comfort:string; network_type:string; has_spare_android:boolean; spare_android:{android_version:number;ram_gb:number}|null; inventory: InventoryInput }
 export interface HydraulicsRequest { water_source:string; pump_hp?:number|null; planned_pump_hp?:number|null; planned_pump_type?:string|null; pipe_diameter_mm:number; pipe_material:string; distance_m:number; power_source:string; power_start_local:string; power_hours_per_day?:number|null; container_capacity_l:number; bucket_runs_l:number[]; irrigation_method:string|null; planned_area_ha?:number|null; deficit_resolution?:string|null; design_et0_mm_day_seed?:number|null }
 export interface SubsidyMatchRequest { total_landholding_ha:number|null; dealer_quote_inr:number|null; subsidy_pursued:boolean; docs_ready:{land_record:boolean;id_proof:boolean;bank_passbook:boolean;dealer_quote:boolean}; bis_marks_verified:boolean; phase_zone_ids:string[]; upsize_mainline:boolean }
 export interface PlanCompileRequest { [key:string]: never }

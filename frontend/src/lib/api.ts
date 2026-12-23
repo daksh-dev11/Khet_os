@@ -14,7 +14,9 @@ const base = process.env.NEXT_PUBLIC_API_BASE ?? (
 export const SESSION_RECOVERY_EVENT = "khet-session-recovery";
 
 const WAKE_TIMEOUT_MS = 30_000;
-const WAKE_RETRY_DELAYS_MS = [2_000, 4_000, 8_000];
+const WAKE_RETRY_WINDOW_MS = 75_000;
+const WAKE_RETRY_BASE_MS = 2_000;
+const WAKE_RETRY_MAX_DELAY_MS = 15_000;
 
 export function safeUuid(): string {
   const cryptoObject = globalThis.crypto;
@@ -38,11 +40,21 @@ export function sessionId() {
 }
 export function setSessionId(value: string) { localStorage.setItem("khet_session_id", value); }
 async function request<T>(path: string, init: RequestInit, wakingServer = false): Promise<T> {
-  const maxAttempts = wakingServer ? WAKE_RETRY_DELAYS_MS.length + 1 : 1;
-  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+  const wakeDeadline = wakingServer ? Date.now() + WAKE_RETRY_WINDOW_MS : undefined;
+  let attempt = 0;
+  while (true) {
+    const remainingMs = wakeDeadline === undefined
+      ? undefined
+      : wakeDeadline - Date.now();
+    if (remainingMs !== undefined && remainingMs <= 0) {
+      throw new ApiError(503, "SERVER_WAKE_TIMEOUT");
+    }
     const controller = wakingServer ? new AbortController() : undefined;
     const timeout = controller
-      ? setTimeout(() => controller.abort(), WAKE_TIMEOUT_MS)
+      ? setTimeout(
+          () => controller.abort(),
+          Math.min(WAKE_TIMEOUT_MS, remainingMs ?? WAKE_TIMEOUT_MS),
+        )
       : undefined;
     let response: Response | undefined;
     let failure: unknown;
@@ -70,13 +82,20 @@ async function request<T>(path: string, init: RequestInit, wakingServer = false)
     }
 
     if (failed) {
-      if (
-        wakingServer &&
-        attempt < WAKE_RETRY_DELAYS_MS.length &&
+      const shouldRetry = wakingServer &&
         failure instanceof ApiError &&
-        (failure.status === 502 || failure.status === 503)
-      ) {
-        await new Promise((resolve) => setTimeout(resolve, WAKE_RETRY_DELAYS_MS[attempt]));
+        (failure.status === 502 || failure.status === 503);
+      const retryWindowRemaining = wakeDeadline === undefined
+        ? 0
+        : wakeDeadline - Date.now();
+      if (shouldRetry && retryWindowRemaining > 0) {
+        const delay = Math.min(
+          WAKE_RETRY_BASE_MS * 2 ** Math.min(attempt, 4),
+          WAKE_RETRY_MAX_DELAY_MS,
+          retryWindowRemaining,
+        );
+        await new Promise((resolve) => setTimeout(resolve, delay));
+        attempt += 1;
         continue;
       }
       throw failure;
@@ -99,19 +118,27 @@ async function request<T>(path: string, init: RequestInit, wakingServer = false)
         payload?.error?.field ?? null,
         payload?.error?.details ?? {},
       );
+      const retryWindowRemaining = wakeDeadline === undefined
+        ? 0
+        : wakeDeadline - Date.now();
       if (
         wakingServer &&
-        attempt < WAKE_RETRY_DELAYS_MS.length &&
+        retryWindowRemaining > 0 &&
         (response.status === 502 || response.status === 503)
       ) {
-        await new Promise((resolve) => setTimeout(resolve, WAKE_RETRY_DELAYS_MS[attempt]));
+        const delay = Math.min(
+          WAKE_RETRY_BASE_MS * 2 ** Math.min(attempt, 4),
+          WAKE_RETRY_MAX_DELAY_MS,
+          retryWindowRemaining,
+        );
+        await new Promise((resolve) => setTimeout(resolve, delay));
+        attempt += 1;
         continue;
       }
       throw error;
     }
     return response.json() as Promise<T>;
   }
-  throw new ApiError(503, "SERVER_WAKE_FAILED");
 }
 export const post = <T>(path: string, body: unknown): Promise<T> => request<T>(path, { method: "POST", body: JSON.stringify(body) });
 export const get = <T>(path: string): Promise<T> => request<T>(path, { method: "GET" });

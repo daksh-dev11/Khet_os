@@ -54,7 +54,7 @@ export function Stage5(){
     </div>
     <p className="text-base tabular-nums">{t("sub.rate")} {sub.subsidy_rate_pct}%</p>
     {sub.not_subsidised_inr>0&&<p className="text-base tabular-nums">{t("sub.not_subsidised")} {fmtInr(sub.not_subsidised_inr)}</p>}
-    <span className={`${badge} ${badgeTone.info}`}>{sub.price_basis}</span>
+    <span className={`${badge} ${badgeTone.info}`}>{t(`sub.price_basis.${sub.price_basis}`)}</span>
     <span className={`${badge} ${sub.affordable?badgeTone.passed:badgeTone.rejected}`}>{t(sub.affordable?"sub.affordable":"sub.not_affordable")}</span>
     <p className="text-sm text-muted">{t("common.indicative")}</p>
     <div className="border-t-2 border-slate-900 pt-3 flex flex-col gap-2"><h3 className="text-sm font-bold uppercase text-muted">{t("sub.kusum")}</h3><p className="text-base font-bold">{sub.kusum.component??t("sub.kusum_none")}</p><p className="text-base tabular-nums">{sub.kusum.eligible_hp_for_cfa===null?"—":`${sub.kusum.eligible_hp_for_cfa} HP`}</p><p className="text-base tabular-nums">{sub.kusum.indicative_cfa_inr===null?"—":fmtInr(sub.kusum.indicative_cfa_inr)}</p><p className="text-sm text-muted">{locale==="hi"?sub.kusum.note_hi:sub.kusum.note}</p>{sub.kusum.component==="C"&&<p className="text-base font-bold">{t("sub.keep_pump")}</p>}</div>

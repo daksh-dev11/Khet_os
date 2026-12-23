@@ -39,7 +39,7 @@ export function Stage3(){
  const [sprinkler,setSprinkler]=useState(existing?.inventory.existing_sprinkler_ha??0);
  useEffect(()=>{if(comfort==="low")setLocale("hi");},[comfort,setLocale]);
  async function calculate(){
-  await callStage<{resources:unknown}>(()=>auditRetrofit({budget_inr:budget,smartphone_comfort:comfort,network_type:network,has_spare_android:spare,spare_android:spare?{android_version:android,ram_gb:ram}:null,inventory:{pump:{present:pumpPresent,pump_type:pumpPresent?pumpType:null,hp:pumpPresent?hp:null,starter_type:pumpPresent?starter:null,age_years:age,reuse_status:"absent",starter_reuse_status:"absent"},mainline:{present:mainPresent,diameter_mm:mainPresent?diameter:null,length_m:mainPresent?length:null,material:mainPresent?material:null,reuse_status:"absent"},filter:{present:filter,reuse_status:"absent"},sump_tank_l:sump,existing_drip_ha:drip,existing_sprinkler_ha:sprinkler}}));
+  await callStage<{resources:unknown}>(()=>auditRetrofit({budget_inr:budget,smartphone_comfort:comfort,network_type:network,has_spare_android:spare,spare_android:spare?{android_version:android,ram_gb:ram}:null,inventory:{pump:{present:pumpPresent,pump_type:pumpPresent?pumpType:null,hp:pumpPresent?hp:null,starter_type:pumpPresent?starter:null,age_years:pumpPresent?age:0},mainline:{present:mainPresent,diameter_mm:mainPresent?diameter:null,length_m:mainPresent?length:null,material:mainPresent?material:null},filter:{present:filter},sump_tank_l:sump,existing_drip_ha:drip,existing_sprinkler_ha:sprinkler}}));
  }
  const fields=[
   {label:t("field.budget_inr"),control:<Stepper value={budget} step={1000} label={t("field.budget_inr")} onChange={setBudget}/>},
@@ -60,7 +60,7 @@ export function Stage3(){
    </>}
   </InputCard>
   <ComputedCard empty={!snapshot.resources} loading={false} offline={!online} calculate={calculate}>
-   {snapshot.resources&&<><div className={kpiHero}><span className="text-sm font-semibold text-muted">budget_inr_per_ha</span><span className={kpiHeroValue}>{fmtInr(snapshot.resources.budget_inr_per_ha)}</span><span className="text-base font-semibold text-muted">₹/ha</span></div><p className={`${badge} ${badgeTone.info}`}>{t(`band.${snapshot.resources.budget_band}`)}</p>{snapshot.resources.retrofit_flags.map(code=><Notice tone="warn" key={code}>{t(`code.${code}`)}</Notice>)}</>}
+   {snapshot.resources&&<><div className={kpiHero}><span className="text-sm font-semibold text-muted">{t("resources.budget_inr_per_ha")}</span><span className={kpiHeroValue}>{fmtInr(snapshot.resources.budget_inr_per_ha)}</span><span className="text-base font-semibold text-muted">{t("unit.inr_per_ha")}</span></div><p className={`${badge} ${badgeTone.info}`}>{t(`band.${snapshot.resources.budget_band}`)}</p>{snapshot.resources.retrofit_flags.map(code=><Notice tone="warn" key={code}>{t(`code.${code}`)}</Notice>)}</>}
   </ComputedCard>
   <GateCard gateId="G3" snapshot={snapshot}/>
  </StageShell>;

@@ -33,7 +33,7 @@ export function Stage1() {
   <InputCard>
    <p className="text-base">{t("plot.draw_hint")}</p>
    <MapPlot mode="draw" polygon={existing?.polygon} pin={pin??undefined} onChange={(next,value)=>{setRing(next);setPin(value)}}/>
-   {preview!==null&&<div className={`${kpiHero}`}><span className="text-sm font-semibold text-muted">common.preview</span><span className={kpiHeroValue}>{fmtHa(preview)}</span><span className="text-base font-semibold text-muted">ha</span></div>}
+   {preview!==null&&<div className={`${kpiHero}`}><span className="text-sm font-semibold text-muted">{t("common.preview")}</span><span className={kpiHeroValue}>{fmtHa(preview)}</span><span className="text-base font-semibold text-muted">ha</span></div>}
    {!online&&<Notice tone="info">{t("code.OFFLINE_AREA_PREVIEW")}</Notice>}
    <label className="flex flex-col gap-2"><span className={fieldLabel}>{t("field.state")}</span><select className={input} value={stateCode} onChange={e=>setStateCode(e.target.value)}>{["MH","HR","PB","RJ","GJ","UP","MP","KA"].map(v=><option key={v} value={v}>{v}</option>)}</select>{plot?.validation_flags.includes("BORDER_STATE_AMBIGUOUS")&&<span className={fieldHint}>{t("common.state_checked")}</span>}</label>
    <div className="flex flex-col gap-2"><span className={fieldLabel}>{t("plot.crop")}</span><PillGroup name="crop" value={crop} onChange={setCrop} options={["onion","wheat","tomato","chilli","maize"].map(v=>({value:v,label:`crop.${v}`}))}/></div>
@@ -42,8 +42,8 @@ export function Stage1() {
   </InputCard>
   <ComputedCard empty={!plot} loading={false} offline={!online} calculate={calculate}>
    {plot&&<>
-    <div className={kpiHero}><span className="text-sm font-semibold text-muted">area_ha</span><span className={kpiHeroValue}>{fmtHa(plot.area_ha)}</span><span className="text-base font-semibold text-muted">ha</span></div>
-    <div className={kpiGrid}><KpiBlock label="area_acres" value={fmtHa(plot.area_acres)} unit="acres"/><KpiBlock label="area_bigha" value={fmtHa(plot.area_bigha)} unit="bigha"/><KpiBlock label="days_after_sowing" value={snapshot.crop?.days_after_sowing??0} unit="d"/><KpiBlock label="kc_today" value={snapshot.crop?.kc_today??0} unit="kc"/></div>
+    <div className={kpiHero}><span className="text-sm font-semibold text-muted">{t("card.area")}</span><span className={kpiHeroValue}>{fmtHa(plot.area_ha)}</span><span className="text-base font-semibold text-muted">ha</span></div>
+    <div className={kpiGrid}><KpiBlock label={t("plot.area_acres")} value={fmtHa(plot.area_acres)} unit="acres"/><KpiBlock label={t("plot.area_bigha")} value={fmtHa(plot.area_bigha)} unit="bigha"/><KpiBlock label={t("crop.days_after_sowing")} value={snapshot.crop?.days_after_sowing??0} unit="d"/><KpiBlock label={t("crop.kc_today")} value={snapshot.crop?.kc_today??0} unit="kc"/></div>
     {snapshot.weather?.source==="climatology_fallback"&&<Notice tone="warn">{t("common.estimated_weather")}</Notice>}
    </>}
   </ComputedCard>

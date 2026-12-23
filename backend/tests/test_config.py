@@ -9,4 +9,5 @@ def test_allowed_origins_parse_comma_separated_values(monkeypatch):
     assert load_settings().allowed_origins == [
         "https://app.example",
         "https://admin.example",
+        "https://khet-os-two.vercel.app",
     ]
