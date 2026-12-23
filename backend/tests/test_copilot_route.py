@@ -140,7 +140,7 @@ async def test_provider_timeout_returns_fallback(respx_mock):
 
 
 @pytest.mark.asyncio
-async def test_malformed_provider_json_returns_fallback(respx_mock):
+async def test_malformed_provider_json_returns_provider_error_fallback(respx_mock):
     _mock_weather(respx_mock)
     respx_mock.post(LLM_URL).mock(return_value=httpx.Response(200, content=b"{"))
     async with httpx.AsyncClient(
@@ -156,7 +156,7 @@ async def test_malformed_provider_json_returns_fallback(respx_mock):
         )
 
     assert response.status_code == 200
-    assert response.json()["error"] == "COPILOT_NUMERIC_LEAK_BLOCKED"
+    assert response.json()["error"] == "COPILOT_PROVIDER_ERROR"
     assert response.json()["source"] == "fallback"
 
 

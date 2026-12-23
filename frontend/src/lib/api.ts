@@ -6,7 +6,15 @@ export class ApiError extends Error {
     super(code);
   }
 }
-const base = process.env.NEXT_PUBLIC_API_BASE ?? "http://localhost:8000";
+const base = process.env.NEXT_PUBLIC_API_BASE ?? (
+  process.env.NODE_ENV === "production"
+    ? "https://khet-os-api.onrender.com"
+    : "http://localhost:8000"
+);
+export const SESSION_RECOVERY_EVENT = "khet-session-recovery";
+
+const WAKE_TIMEOUT_MS = 15_000;
+const WAKE_RETRY_DELAYS_MS = [1_000, 2_000];
 
 export function safeUuid(): string {
   const cryptoObject = globalThis.crypto;
@@ -29,28 +37,81 @@ export function sessionId() {
   return value;
 }
 export function setSessionId(value: string) { localStorage.setItem("khet_session_id", value); }
-async function request<T>(path: string, init: RequestInit): Promise<T> {
-  let response: Response;
-  try {
-    response = await fetch(`${base}${path}`, {
-      ...init,
-      headers: {
-        "Content-Type": "application/json",
-        "X-Device-Id": deviceId(),
-        "X-Session-Id": sessionId(),
-        ...init.headers,
-      },
-    });
-  } catch (error) {
-    if (error instanceof TypeError) throw new ApiError(503, "OFFLINE_NO_RECOMPUTE");
-    throw error;
+async function request<T>(path: string, init: RequestInit, wakingServer = false): Promise<T> {
+  const maxAttempts = wakingServer ? WAKE_RETRY_DELAYS_MS.length + 1 : 1;
+  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+    const controller = wakingServer ? new AbortController() : undefined;
+    const timeout = controller
+      ? setTimeout(() => controller.abort(), WAKE_TIMEOUT_MS)
+      : undefined;
+    let response: Response | undefined;
+    let failure: unknown;
+    let failed = false;
+    try {
+      response = await fetch(`${base}${path}`, {
+        ...init,
+        signal: controller?.signal ?? init.signal,
+        headers: {
+          "Content-Type": "application/json",
+          "X-Device-Id": deviceId(),
+          "X-Session-Id": sessionId(),
+          ...init.headers,
+        },
+      });
+    } catch (cause) {
+      failed = true;
+      failure = cause instanceof TypeError
+        ? new ApiError(503, "OFFLINE_NO_RECOMPUTE")
+        : cause instanceof Error && cause.name === "AbortError"
+          ? new ApiError(503, "SERVER_WAKE_TIMEOUT")
+          : cause;
+    } finally {
+      if (timeout !== undefined) clearTimeout(timeout);
+    }
+
+    if (failed) {
+      if (
+        wakingServer &&
+        attempt < WAKE_RETRY_DELAYS_MS.length &&
+        failure instanceof ApiError &&
+        (failure.status === 502 || failure.status === 503)
+      ) {
+        await new Promise((resolve) => setTimeout(resolve, WAKE_RETRY_DELAYS_MS[attempt]));
+        continue;
+      }
+      throw failure;
+    }
+    if (!response) throw new ApiError(503, "SERVER_WAKE_FAILED");
+    if (!response.ok) {
+      let payload: {error?:{code?:string;field?:string|null;details?:Record<string,unknown>}} | null = null;
+      try { payload = await response.json(); } catch { payload = null; }
+      const code = payload?.error?.code ?? "REQUEST_VALIDATION_FAILED";
+      if (
+        typeof window !== "undefined" &&
+        ((response.status === 409 && code === "GATE_UPSTREAM_LOCKED") ||
+          (response.status === 403 && code === "SESSION_FORBIDDEN"))
+      ) {
+        window.dispatchEvent(new Event(SESSION_RECOVERY_EVENT));
+      }
+      const error = new ApiError(
+        response.status,
+        code,
+        payload?.error?.field ?? null,
+        payload?.error?.details ?? {},
+      );
+      if (
+        wakingServer &&
+        attempt < WAKE_RETRY_DELAYS_MS.length &&
+        (response.status === 502 || response.status === 503)
+      ) {
+        await new Promise((resolve) => setTimeout(resolve, WAKE_RETRY_DELAYS_MS[attempt]));
+        continue;
+      }
+      throw error;
+    }
+    return response.json() as Promise<T>;
   }
-  if (!response.ok) {
-    let payload: {error:{code:string;field:string|null;details?:Record<string,unknown>}} | null = null;
-    try { payload = await response.json(); } catch { payload = null; }
-    throw new ApiError(response.status, payload?.error.code ?? "REQUEST_VALIDATION_FAILED", payload?.error.field ?? null, payload?.error.details ?? {});
-  }
-  return response.json() as Promise<T>;
+  throw new ApiError(503, "SERVER_WAKE_FAILED");
 }
 export const post = <T>(path: string, body: unknown): Promise<T> => request<T>(path, { method: "POST", body: JSON.stringify(body) });
 export const get = <T>(path: string): Promise<T> => request<T>(path, { method: "GET" });
@@ -66,4 +127,4 @@ export const simulatorProfile = () => post<ApiEnvelope<{plan:{simulator_profile:
 export const submitGate = (gateId: string, body: GateSubmitBody) => post<ApiEnvelope<{gate:unknown;plan_status:string|null}>>(`/v1/gates/${gateId}/submit`, body);
 export const applyPreset = (presetId: string, stage: number) => post<PresetApplyResponse>(`/v1/presets/${presetId}/apply?stage=${stage}`, {});
 export const copilotAsk = (question: string, locale: Locale) => post<CopilotAnswer>("/v1/copilot/ask", {locale, question});
-export const health = () => get<{data_version:string;server_time:string}>("/v1/health");
+export const health = () => request<{data_version:string;server_time:string}>("/v1/health", { method: "GET" }, true);

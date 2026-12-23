@@ -74,7 +74,7 @@ async def ask(body: CopilotAsk, ctx: Ctx = Depends(get_ctx)) -> CopilotAnswer:
         error = (
             "COPILOT_TIMEOUT"
             if isinstance(exc, (httpx.HTTPError, asyncio.TimeoutError))
-            else "COPILOT_NUMERIC_LEAK_BLOCKED"
+            else "COPILOT_PROVIDER_ERROR"
         )
         return fallback(error)
 

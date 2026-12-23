@@ -6,7 +6,12 @@ from pydantic import Field
 
 from app.models.common import CopilotSource, KhetModel, Locale, Sha256Str
 
-CopilotErrorCode = Literal["COPILOT_TIMEOUT", "COPILOT_NUMERIC_LEAK_BLOCKED", "COPILOT_OFFLINE_FAQ"]
+CopilotErrorCode = Literal[
+    "COPILOT_TIMEOUT",
+    "COPILOT_PROVIDER_ERROR",
+    "COPILOT_NUMERIC_LEAK_BLOCKED",
+    "COPILOT_OFFLINE_FAQ",
+]
 
 
 class CopilotAsk(KhetModel):

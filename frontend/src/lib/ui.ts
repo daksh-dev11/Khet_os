@@ -21,6 +21,7 @@ export const fieldLabel = "text-base font-semibold text-ink";
 export const fieldHint = "text-sm text-muted";
 export const fieldError = "text-base font-semibold text-trip flex items-center gap-3";
 export const badge = "inline-flex items-center gap-2 min-h-[32px] px-3 border-2 rounded text-sm font-bold";
+export const provenanceBadge = "inline-flex items-center min-h-[32px] px-2 border border-line rounded text-sm font-medium text-muted";
 export const badgeTone = {
   passed: "bg-field text-white border-field", awaiting: "bg-paper text-ink border-slate-900",
   rejected: "bg-paper text-trip border-trip", invalidated: "bg-warn-soft text-warn border-warn",
