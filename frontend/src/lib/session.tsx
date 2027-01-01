@@ -149,6 +149,7 @@ export function SessionProvider({children}:{children:ReactNode}) {
       }
       if (env.preset_id !== undefined) next.preset_id = env.preset_id;
       next.gates = env.gates;
+      if (env.gates.G5?.status !== "passed" && (data.plan === undefined || data.plan === null)) next.plan = null;
       next.stage_updated_at = env.stage_updated_at;
       return next;
     });
@@ -172,7 +173,8 @@ export function SessionProvider({children}:{children:ReactNode}) {
   }, []);
   const resetAndStartFresh = useCallback(() => {
     resetSession();
-    router.push("/");
+    if (typeof window !== "undefined") window.location.assign("/");
+    else router.push("/");
   }, [resetSession,router]);
   const value = useMemo(() => ({
     locale, snapshot, activePresetId:snapshot.preset_id, online, i18nVersion, wakingServer, recoveryNeeded, setLocale:changeLocale,
@@ -182,7 +184,7 @@ export function SessionProvider({children}:{children:ReactNode}) {
     {wakingServer&&<div role="status" aria-live="polite" className="max-w-2xl w-full mx-auto px-4 py-2"><p className="border border-line rounded bg-paper px-3 py-2 text-sm text-muted">{t("common.server_waking")}</p></div>}
     {wakeFailed&&!wakingServer&&<div role="status" className="max-w-2xl w-full mx-auto px-4 py-2 flex items-center justify-between gap-3"><p className="text-sm text-muted">{t("common.server_wake_failed")}</p><button className={btn.secondary} onClick={()=>void checkServer(true)}>{t("common.retry")}</button></div>}
     {recoveryNeeded&&<div role="alert" className="max-w-2xl w-full mx-auto px-4 py-2"><div className="border-2 border-warn rounded bg-warn-soft p-3 flex flex-col gap-3"><p className="text-base font-semibold text-warn">{t("common.session_recovery")}</p><button className={btn.secondary} onClick={resetAndStartFresh}>{t("common.reset_start_fresh")}</button></div></div>}
-    {children}
+    {i18nVersion>0&&children}
   </Context.Provider>;
 }
 export function useKhet() {

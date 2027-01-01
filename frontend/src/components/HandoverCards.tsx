@@ -17,7 +17,7 @@ export function HandoverCards({mandi,electrician,delta}:{mandi:MandiCard;electri
   </article>
   <article className={`${printCard} card-electrician`}>
    <div className={cardHeadRow}><h2 className={cardTitle}>{t("card.electrician")}</h2><span className="border-2 border-slate-900 px-2 py-1 text-sm font-bold">{t("common.electrician")}</span></div>
-   <div className={cardKV}><span>{t("sim.rated_current")}</span><b className="tabular-nums">{electrician.rated_current_a} A</b><span>{t("sim.dry_threshold")}</span><b className="tabular-nums">{electrician.dry_run_threshold_a} A</b><span>{t("sim.over_threshold")}</span><b className="tabular-nums">{electrician.overcurrent_threshold_a} A</b><span>{t("card.starter")}</span><b>{electrician.starter_type}</b></div>
+   <div className={cardKV}><span>{t("sim.rated_current")}</span><b className="tabular-nums">{electrician.rated_current_a} A</b><span>{t("sim.dry_threshold")}</span><b className="tabular-nums">{electrician.dry_run_threshold_a} A</b><span>{t("sim.over_threshold")}</span><b className="tabular-nums">{electrician.overcurrent_threshold_a} A</b><span>{t("card.starter")}</span><b>{t(`starter.${electrician.starter_type}`)}</b></div>
    <div className="grid grid-cols-1 gap-2 text-base">{electrician.wiring_steps.map(step=><div key={step.step}><span className="inline-block h-4 w-4 border-2 border-slate-900 mr-2"/>{getLocale()==="hi"?step.text.hi:step.text.en}</div>)}</div>
    <div className="border-4 border-slate-900 p-3 text-base font-bold">{electrician.safety_line.en}<br/>{electrician.safety_line.hi}</div><div className={tearLine}/>
   </article>

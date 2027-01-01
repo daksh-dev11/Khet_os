@@ -39,14 +39,17 @@ export function reducer(state:SimState,action:SimAction,profile:SimulatorProfile
   if(action.type==="SET_SPEED")return {...state,speed:action.speed};
   if(action.type==="INJECT_DRY_RUN"){
     if(!state.running||state.cooldown_left_s>0)return state;
-    return {...state,fault:"DRY_RUN",banner:true,dry_run_seconds:0,pump_state:"on",relay:"closed",log:[...state.log,"inject: DRY_RUN"]};
+    return {...state,fault:"DRY_RUN",banner:false,dry_run_seconds:0,pump_state:"on",relay:"closed",log:[...state.log,"inject: DRY_RUN"]};
   }
   if(action.type==="RESET"){
     if(state.cooldown_left_s>0)return state;
-    return {...state,running:false,pump_state:"off",relay:"closed",fault:"NONE",banner:false,dry_run_seconds:0,cooldown_left_s:10,dry_run_fault_test_passed:true,log:[...state.log,"reset: test done"]};
+    return {...state,running:false,pump_state:"off",relay:"closed",fault:"NONE",banner:false,dry_run_seconds:0,current_a:0,flow_lph:0,cooldown_left_s:10,dry_run_fault_test_passed:state.relay==="open"?true:state.dry_run_fault_test_passed,log:[...state.log,"reset: test done"]};
   }
   if(action.type==="TICK"){
-    if(!state.running)return state;
+    if(!state.running){
+      if(state.cooldown_left_s>0)return {...state,cooldown_left_s:Math.max(0,state.cooldown_left_s-1)};
+      return state;
+    }
     let next={...state,tick:state.tick+1};
     if(next.cooldown_left_s>0)next.cooldown_left_s=Math.max(0,next.cooldown_left_s-1);
     const series=profile?.series??[];
@@ -58,11 +61,11 @@ export function reducer(state:SimState,action:SimAction,profile:SimulatorProfile
     }
     if(next.fault==="DRY_RUN"){
       next.dry_run_seconds+=1;
-      next.current_a=profile?.dry_run_confirm_s?2.67:next.current_a;
+      next.current_a=profile?.dry_run_sim_current_a??next.current_a;
       next.flow_lph=115;
       const confirmSeconds=profile?.dry_run_confirm_s??5;
       if(next.dry_run_seconds>=confirmSeconds){
-        next.relay="open";next.pump_state="off";
+        next.relay="open";next.pump_state="off";next.banner=true;
       }
     }
     return next;

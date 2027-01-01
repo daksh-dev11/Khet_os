@@ -29,4 +29,30 @@ describe("T-SIM1",()=>{
   state=reducer(state,{type:"RESET"},simulatorProfile);
   expect(state.dry_run_fault_test_passed).toBe(true);
  });
+
+ it("does not mark dry_run_fault_test_passed on RESET when relay is still closed",()=>{
+  const profile:SimulatorProfile={
+   basis:"derived",rated_current_a:7.2,dry_run_sim_current_a:3.1,dry_run_threshold_a:3.5,
+   overcurrent_threshold_a:10.5,dry_run_confirm_s:5,
+   series:[{tick:0,zone_id:"Z1",valve_id:"V1",current_a:7.2,flow_lph:1200}]
+  };
+  let state=initialState(profile);
+  state=reducer(state,{type:"START"},profile);
+  state=reducer(state,{type:"RESET"},profile);
+  expect(state.relay).toBe("closed");
+  expect(state.dry_run_fault_test_passed).toBe(false);
+ });
+
+ it("uses profile.dry_run_sim_current_a during DRY_RUN ticks",()=>{
+  const profile:SimulatorProfile={
+   basis:"derived",rated_current_a:7.2,dry_run_sim_current_a:3.1,dry_run_threshold_a:3.5,
+   overcurrent_threshold_a:10.5,dry_run_confirm_s:5,
+   series:[{tick:0,zone_id:"Z1",valve_id:"V1",current_a:7.2,flow_lph:1200}]
+  };
+  let state=initialState(profile);
+  state=reducer(state,{type:"START"},profile);
+  state=reducer(state,{type:"INJECT_DRY_RUN"},profile);
+  state=reducer(state,{type:"TICK"},profile);
+  expect(state.current_a).toBe(3.1);
+ });
 });

@@ -34,7 +34,7 @@ def build_cards(session: dict, bom: dict, data, clock) -> tuple[dict, dict]:
         "crop_name_hi": crop_row["name_hi"],
         "area_ha": area,
         "area_acres": area * 2.471054,
-        "zone_count": hyd["zone_count"],
+        "zone_count": len(session["plan"]["zones"]),
         "zone_area_ha": hyd["zone_area_ha"],
         "delta_line_count": len(bom["lines"]),
         "gross_inr": bom["gross_inr"],

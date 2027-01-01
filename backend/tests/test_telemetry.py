@@ -122,3 +122,27 @@ async def test_telemetry_overcurrent_fault(telemetry_client):
     )
     assert response.status_code == 200
     assert response.json()["fault"] == "overcurrent"
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("current_a", -0.1),
+        ("flow_lph", -1.0),
+        ("voltage_v", -5.0),
+        ("soil_moisture_pct", -1.0),
+        ("soil_moisture_pct", 100.1),
+    ],
+)
+async def test_telemetry_ingest_rejects_out_of_bounds(telemetry_client, field, value):
+    client, _store, headers, _device_id, _session_id = telemetry_client
+    reading = {
+        "current_a": 7.2,
+        "flow_lph": 1200.0,
+        "voltage_v": 230.0,
+        "soil_moisture_pct": 45.0,
+    }
+    reading[field] = value
+    response = await client.post("/v1/telemetry/ingest", headers=headers, json=reading)
+    assert response.status_code == 422

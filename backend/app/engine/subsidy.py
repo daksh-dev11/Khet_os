@@ -41,8 +41,6 @@ def match(req, session, data, clock) -> EngineResult:
     normative_cap = int(round(normative[method] * subsidy_area))
 
     f = subsidy_area / effective_area
-    if phase:
-        f *= k / zone_count
     if req.dealer_quote_inr is not None:
         eligible_actual = round(req.dealer_quote_inr * f)
         price_basis = "dealer_quote"
