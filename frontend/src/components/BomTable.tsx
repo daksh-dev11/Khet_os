@@ -2,10 +2,12 @@
 import type { BomLine, OptionalLine, ReusedItem } from "@/types/khet";
 import { fmtInr } from "@/lib/format";
 import { t } from "@/lib/i18n";
+import { useKhet } from "@/lib/session";
 import { provenanceBadge, skuCell } from "@/lib/ui";
 
 function Table({lines}:{lines:BomLine[]|OptionalLine[]|ReusedItem[]}) {
- return <table className="w-full border-collapse text-sm"><thead><tr className="border-b-2 border-slate-900"><th className="text-left py-2">SKU</th><th className="text-left py-2">{t("bom.item")}</th><th className="text-right py-2">{t("bom.qty")}</th><th className="text-right py-2">{t("bom.amount")}</th></tr></thead><tbody>{lines.map(line=>{const quantity="delta_qty" in line?line.delta_qty:"reused_qty" in line?line.reused_qty:null;const unit="unit" in line?line.unit:null;return <tr key={line.sku_id} className="border-b border-line"><td className={`${skuCell} py-2`}>{line.sku_id}</td><td className="py-2 pr-2">{line.name_en}</td><td className="py-2 text-right font-mono tabular-nums">{quantity===null?"—":`${quantity}${unit?` ${unit}`:""}`}</td><td className="py-2 text-right font-mono tabular-nums">{"line_total_inr" in line?fmtInr(line.line_total_inr):"—"}</td></tr>;})}</tbody></table>;
+ const {locale}=useKhet();
+ return <table className="w-full border-collapse text-sm"><thead><tr className="border-b-2 border-slate-900"><th className="text-left py-2">SKU</th><th className="text-left py-2">{t("bom.item")}</th><th className="text-right py-2">{t("bom.qty")}</th><th className="text-right py-2">{t("bom.amount")}</th></tr></thead><tbody>{lines.map(line=>{const quantity="delta_qty" in line?line.delta_qty:"reused_qty" in line?line.reused_qty:null;const unit="unit" in line?line.unit:null;const name=locale==="hi"?line.name_hi:line.name_en;return <tr key={line.sku_id} className="border-b border-line"><td className={`${skuCell} py-2`}>{line.sku_id}</td><td className="py-2 pr-2">{name}</td><td className="py-2 text-right font-mono tabular-nums">{quantity===null?"—":`${quantity}${unit?` ${unit}`:""}`}</td><td className="py-2 text-right font-mono tabular-nums">{"line_total_inr" in line?fmtInr(line.line_total_inr):"—"}</td></tr>;})}</tbody></table>;
 }
 export function BomTable({delta,reused,optional}:{delta:BomLine[];reused:ReusedItem[];optional:OptionalLine[]}) {
  return <div className="flex flex-col gap-3">

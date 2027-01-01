@@ -53,11 +53,11 @@ export function Stage4(){
      <div className={kpi}><span className={kpiLabel}>{t("hyd.friction")}</span><span className={kpiValue}>{fmtM(hyd.hf_per_100m)}</span><span className={`${badge} ${badgeTone.info}`}>{t(`class.${hyd.friction_class}`)}</span></div>
      <div className={kpi}><span className={kpiLabel}>{t("plan.zones")}</span><span className={kpiValue}>{hyd.zone_count}</span></div>
      <div className={kpi}><span className={kpiLabel}>{t("common.ha")}</span><span className={kpiValue}>{fmtHa(hyd.zone_area_ha)}</span></div>
-     <div className={kpi}><span className={kpiLabel}>{t("hyd.zone_minutes")}</span><span className={kpiValue}>{fmtMin(hyd.zone_run_minutes)}</span></div>
-     <div className={kpi}><span className={kpiLabel}>{t("hyd.total_minutes")}</span><span className={kpiValue}>{fmtMin(hyd.total_run_minutes)}</span></div>
+     <div className={kpi}><span className={kpiLabel}>{t("hyd.zone_minutes")}</span><span className={kpiValue}>{fmtMin(hyd.zone_run_minutes)}</span><span className={kpiUnit}>min</span></div>
+     <div className={kpi}><span className={kpiLabel}>{t("hyd.total_minutes")}</span><span className={kpiValue}>{fmtMin(hyd.total_run_minutes)}</span><span className={kpiUnit}>min</span></div>
     </div>
     <span className={`${badge} ${hyd.water_sufficiency==="sufficient"?badgeTone.passed:badgeTone.rejected}`}>{t(`suff.${hyd.water_sufficiency}`)}</span>
-    <p className="text-base tabular-nums">{t("hyd.deficit_pct")} {hyd.deficit_pct}%</p>
+    <p className="text-base tabular-nums">{t("hyd.deficit_pct")} {fmtM(hyd.deficit_pct)}%</p>
     {hyd.flags.map(code=><Notice key={code} tone={code==="HYD_DIESEL_HOURS_MISSING"?"warn":"info"}>{t(`code.${code}`)}</Notice>)}
     <button className="bg-field text-white border-field min-h-[48px] px-4 border-2 rounded" onClick={calculate}>{t("common.calculate")}</button>
    </>}

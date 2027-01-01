@@ -27,6 +27,15 @@ export function Stage1() {
  const [bigha,setBigha]=useState<number|null>(null);
  const [preview,setPreview]=useState<number|null>(null);
  useEffect(()=>{setPreview(previewAreaHa(ring));},[ring]);
+ useEffect(()=>{
+  if(!snapshot.plot)return;
+  setPin(snapshot.plot.pin??null);
+  setRing(snapshot.plot.polygon?.coordinates[0]?.slice(0,-1).map(p=>[p[1],p[0]])??[]);
+  if(snapshot.plot.state_code)setStateCode(snapshot.plot.state_code);
+  setDistrict(snapshot.plot.district_code??"");
+  if(snapshot.crop?.crop_id)setCrop(snapshot.crop.crop_id);
+  if(snapshot.crop?.sowing_date)setDate(snapshot.crop.sowing_date);
+ },[snapshot.preset_id,snapshot.stage_updated_at]);
  async function calculate(){if(!pin||ring.length<3)return;const closed=[...ring.map(p=>[p[1],p[0]]),[ring[0][1],ring[0][0]]];await callStage<{plot:unknown;crop:unknown;weather:unknown}>(()=>analyzePlot({locale:"en",preset_id:snapshot.preset_id??undefined,pin,polygon:{type:"Polygon",coordinates:[closed]},state_code:stateCode||null,bigha_state_code:stateCode||null,district_code:district||null,ha_per_bigha_override:bigha,crop_id:crop,sowing_date:date}));}
  const plot=snapshot.plot;
  return <StageShell stage={1} title={t("stage.1.title")} snapshot={snapshot} back="/">
@@ -45,6 +54,7 @@ export function Stage1() {
     <div className={kpiHero}><span className="text-sm font-semibold text-muted">{t("card.area")}</span><span className={kpiHeroValue}>{fmtHa(plot.area_ha)}</span><span className="text-base font-semibold text-muted">ha</span></div>
     <div className={kpiGrid}><KpiBlock label={t("plot.area_acres")} value={fmtHa(plot.area_acres)} unit="acres"/><KpiBlock label={t("plot.area_bigha")} value={fmtHa(plot.area_bigha)} unit="bigha"/><KpiBlock label={t("crop.days_after_sowing")} value={snapshot.crop?.days_after_sowing??0} unit="d"/><KpiBlock label={t("crop.kc_today")} value={snapshot.crop?.kc_today??0} unit="kc"/></div>
     {snapshot.weather?.source==="climatology_fallback"&&<Notice tone="warn">{t("common.estimated_weather")}</Notice>}
+    <button className="min-h-[48px] w-full border-2 border-field rounded bg-field px-4 text-base font-bold text-white" onClick={calculate}>{t("common.calculate")}</button>
    </>}
   </ComputedCard>
   <GateCard gateId="G1" snapshot={snapshot} extraEvidence={{}}/>

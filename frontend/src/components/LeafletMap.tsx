@@ -46,24 +46,44 @@ export function LeafletMap({mode,polygon,pin,zones,points,onChange}:LeafletMapPr
   },[]);
 
   useEffect(()=>{
+    if(!pin)return;
+    const next={...pin,accuracy_m:null};
+    currentPinRef.current=next;setCurrentPin(next);
+  },[pin?.lat,pin?.lng]);
+
+  useEffect(()=>{
     if(!polygon)return;
     const next=polygon.coordinates[0]?.slice(0,-1).map(p=>[p[1],p[0]])??[];
     ringRef.current=next;setRing(next);
-  },[polygon]);
+    if(mode==="draw"&&mapRef.current&&next.length>=3){
+      const bounds=L.latLngBounds(next.map(p=>[p[0],p[1]] as [number,number]));
+      if(bounds.isValid())mapRef.current.fitBounds(bounds,{padding:[24,24],maxZoom:18});
+    }
+  },[polygon,mode]);
 
   useEffect(()=>{
     const layer=detailLayerRef.current;
     if(!layer)return;
     layer.clearLayers();
-    if(mode==="view"&&polygon)L.polygon(polygon.coordinates[0].map(p=>[p[1],p[0]] as [number,number]),{stroke:true,color:"#155E3A",weight:3,fillColor:"#155E3A",fillOpacity:0.15}).addTo(layer);
+    const fitCoords:Array<[number,number]>=[];
+    if(mode==="view"&&polygon){
+      const polyCoords=polygon.coordinates[0].map(p=>[p[1],p[0]] as [number,number]);
+      L.polygon(polyCoords,{stroke:true,color:"#155E3A",weight:3,fillColor:"#155E3A",fillOpacity:0.15}).addTo(layer);
+      fitCoords.push(...polyCoords);
+    }
     if(zones)zones.forEach((zone,index)=>{
       const color=["#155E3A","#B45309","#0F172A","#0E7490","#7C2D12","#4D7C0F"][index%6];
       const coords=zone.polygon.coordinates[0].map(p=>[p[1],p[0]] as [number,number]);
       const poly=L.polygon(coords,{stroke:true,color,weight:3,fillColor:color,fillOpacity:0.25}).addTo(layer);
       const center=poly.getBounds().getCenter();
       L.marker(center,{icon:L.divIcon({className:"",html:`<span class="bg-paper border border-slate-900 px-1 font-bold">Z${index+1}</span>`}),bubblingMouseEvents:false}).addTo(layer);
+      fitCoords.push(...coords);
     });
     if(points)points.forEach(point=>L.marker([point.geometry.coordinates[1],point.geometry.coordinates[0]],{icon:L.divIcon({className:"",html:`<span class="flex h-8 w-8 items-center justify-center border-2 border-slate-900 bg-paper text-sm font-bold">${point.properties.sequence}</span>`}),bubblingMouseEvents:false}).addTo(layer));
+    if(mode==="view"&&mapRef.current&&fitCoords.length>0){
+      const bounds=L.latLngBounds(fitCoords);
+      if(bounds.isValid())mapRef.current.fitBounds(bounds,{padding:[24,24],maxZoom:18});
+    }
   },[mode,polygon,zones,points]);
 
   useEffect(()=>{

@@ -36,7 +36,7 @@ def build_verified_summary(session: dict, locale: str) -> dict:
         },
         "hydraulics": {
             "q_lph": round(hydraulics["q_lph"]),
-            "zone_count": hydraulics["zone_count"],
+            "zone_count": plan.get("zone_count", hydraulics["zone_count"]),
             "zone_area_ha": round(hydraulics["zone_area_ha"], 2),
             "zone_run_minutes": round(hydraulics["zone_run_minutes"]),
             "total_run_minutes": round(hydraulics["total_run_minutes"]),

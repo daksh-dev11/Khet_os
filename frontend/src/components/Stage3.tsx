@@ -60,7 +60,7 @@ export function Stage3(){
    </>}
   </InputCard>
   <ComputedCard empty={!snapshot.resources} loading={false} offline={!online} calculate={calculate}>
-   {snapshot.resources&&<><div className={kpiHero}><span className="text-sm font-semibold text-muted">{t("resources.budget_inr_per_ha")}</span><span className={kpiHeroValue}>{fmtInr(snapshot.resources.budget_inr_per_ha)}</span><span className="text-base font-semibold text-muted">{t("unit.inr_per_ha")}</span></div><p className={`${badge} ${badgeTone.info}`}>{t(`band.${snapshot.resources.budget_band}`)}</p>{snapshot.resources.retrofit_flags.map(code=><Notice tone="warn" key={code}>{t(`code.${code}`)}</Notice>)}</>}
+   {snapshot.resources&&<><div className={kpiHero}><span className="text-sm font-semibold text-muted">{t("resources.budget_inr_per_ha")}</span><span className={kpiHeroValue}>{fmtInr(snapshot.resources.budget_inr_per_ha)}</span><span className="text-base font-semibold text-muted">{t("unit.inr_per_ha")}</span></div><p className={`${badge} ${badgeTone.info}`}>{t(`band.${snapshot.resources.budget_band}`)}</p>{snapshot.resources.retrofit_flags.map(code=><Notice tone="warn" key={code}>{t(`code.${code}`)}</Notice>)}<button className="min-h-[48px] w-full border-2 border-field rounded bg-field px-4 text-base font-bold text-white" onClick={calculate}>{t("common.calculate")}</button></>}
   </ComputedCard>
   <GateCard gateId="G3" snapshot={snapshot}/>
  </StageShell>;
