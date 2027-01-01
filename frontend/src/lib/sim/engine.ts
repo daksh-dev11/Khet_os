@@ -43,7 +43,7 @@ export function reducer(state:SimState,action:SimAction,profile:SimulatorProfile
   }
   if(action.type==="RESET"){
     if(state.cooldown_left_s>0)return state;
-    return {...state,running:false,pump_state:"off",relay:"closed",fault:"NONE",banner:false,dry_run_seconds:0,cooldown_left_s:10,dry_run_fault_test_passed:true,log:[...state.log,"reset: test done"]};
+    return {...state,running:false,pump_state:"off",relay:"closed",fault:"NONE",banner:false,dry_run_seconds:0,cooldown_left_s:10,dry_run_fault_test_passed:state.relay==="open"?true:state.dry_run_fault_test_passed,log:[...state.log,"reset: test done"]};
   }
   if(action.type==="TICK"){
     if(!state.running)return state;
@@ -58,7 +58,7 @@ export function reducer(state:SimState,action:SimAction,profile:SimulatorProfile
     }
     if(next.fault==="DRY_RUN"){
       next.dry_run_seconds+=1;
-      next.current_a=profile?.dry_run_confirm_s?2.67:next.current_a;
+      next.current_a=profile?.dry_run_sim_current_a??next.current_a;
       next.flow_lph=115;
       const confirmSeconds=profile?.dry_run_confirm_s??5;
       if(next.dry_run_seconds>=confirmSeconds){

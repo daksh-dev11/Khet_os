@@ -42,7 +42,9 @@ export function SimulatorPanel({profile,onTested}:{profile:SimulatorProfile|null
  useEffect(()=>{
   if(liveHardware&&state.running)dispatch({type:"STOP"});
  },[liveHardware,state.running,dispatch]);
- if(state.dry_run_fault_test_passed)onTested(true);
+ useEffect(()=>{
+  if(state.dry_run_fault_test_passed)onTested(true);
+ },[state.dry_run_fault_test_passed,onTested]);
  return <section className={simPanel} role="region" aria-label={t("sim.title")}>
   {!liveHardware&&state.banner&&<div role="alert" className="border-2 border-trip bg-trip text-white p-3 text-base font-bold">{t("sim.dry_run_banner")}</div>}
   <div className={simHead}><span className={simTitle}>KHET-ESP32-SIM-01</span><span className={simDevice}>{t("sim.title")}</span></div>

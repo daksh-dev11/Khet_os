@@ -18,7 +18,7 @@ export function Stage5(){
  const sub=snapshot.subsidy;
  const hyd=snapshot.hydraulics;
  const [land,setLand]=useState<number|null>(snapshot.plot?.area_ha??null);
- const [quote,setQuote]=useState<string>(sub?.not_subsidised_inr?String(sub.not_subsidised_inr):"");
+ const [quote,setQuote]=useState<string>(sub?.dealer_quote_inr!=null?String(sub.dealer_quote_inr):"");
  const [pursued,setPursued]=useState(true);
  const [docs,setDocs]=useState({land_record:false,id_proof:false,bank_passbook:false,dealer_quote:false});
  const [bis,setBis]=useState(false);
